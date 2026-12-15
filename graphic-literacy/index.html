@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102e5a">
-<title>Graphic Literacy Practice • CurioForge</title>
+<title>Graphic Literacy Timed Test • CurioForge</title>
+<meta name="description" content="Practice ACT WorkKeys Graphic Literacy with 38 questions in 55 minutes. Save or print your scorecard when you finish.">
 <style>
-:root{--navy:#102b50;--muted:#536680;--primary:#215cc5;--line:#d6e0ef;--paper:#fff;--soft:#eff5ff;--yellow:#ffce47;--good:#096452;--bad:#ad3426;--focus:#0e64dc;font:16px/1.5 'Inter','Aptos','Segoe UI',Arial,sans-serif;color:var(--navy);background:#f3f6fb;font-synthesis:none}
+:root{--navy:#102b50;--muted:#536680;--primary:#215cc5;--line:#d6e0ef;--paper:#fff;--soft:#eff5ff;--yellow:#ffce47;--bad:#ad3426;--focus:#0e64dc;font:16px/1.5 'Inter','Aptos','Segoe UI',Arial,sans-serif;color:var(--navy);background:#f3f6fb;font-synthesis:none}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure,fieldset{margin:0}button,input,select{font:inherit;color:inherit}
 button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-size:.9375rem;font-weight:650;cursor:pointer;border:1px solid transparent;border-radius:10px;padding:.7rem 1.05rem;background:transparent;line-height:1.35;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
@@ -22,7 +23,7 @@ button.danger{background:var(--bad);color:white}button.danger:hover{background:#
 p+p{margin-top:.8rem}h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:2.1rem}h2{font-size:1.5rem}h3{font-size:1.125rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}.muted,small{color:var(--muted)}.small,small{font-size:.875rem}
-.row,.brand,.tabs,.meta,.actions,.left,.ticker,.stat,.tag,.legend,.legend span{display:flex;align-items:center;gap:.67rem}
+.row,.brand,.tabs,.meta,.actions,.left,.ticker,.legend,.legend span{display:flex;align-items:center;gap:.67rem}
 .row{justify-content:space-between}.wrap{flex-wrap:wrap}.left{justify-content:flex-start}.ml{margin-left:auto}
 .shell{width:min(1104px,91%);margin:auto}.topbar{background:white;border-bottom:1px solid #dce4ef}
 .topbar>.row{min-height:76px}.brand{padding:0;gap:10px;font-size:1.41rem;font-weight:800;letter-spacing:-1.05px;white-space:nowrap}
@@ -42,19 +43,18 @@ button.brand:hover{background:transparent}.brand>svg{width:39px;height:39px}.bra
 .meta svg{color:#a9ccff;width:1.28rem;height:1.28rem}.hero .actions{margin-top:2.05rem;gap:.8rem;flex-wrap:wrap}
 .hero button{font-size:1rem;min-height:50px;padding:.84rem 1.35rem;font-weight:700}
 .hero button:focus-visible{outline-color:white}.hero .ghost{border-color:#93add8;color:#fff;background:#ffffff08}.hero .ghost:hover{background:#ffffff20}
-.homeHead{margin:1.95rem 0 .95rem;gap:.35rem}.homeHead h2{font-size:1.45rem}
-.tag{display:inline-flex;text-transform:none;font-size:.8rem;font-weight:650;line-height:1.45;padding:.23rem .62rem;border-radius:20px;background:#e3ebf7;color:#455e80;letter-spacing:.005em;gap:.3rem}
+.directions{margin-top:1.8rem;padding:1.55rem 1.95rem}
+.directions h2{font-size:1.36rem}
+.directions ol{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.directions li{display:grid;align-content:start;grid-template-columns:auto 1fr;gap:.35rem .75rem}
+.directions li+li{border-left:1px solid var(--line);padding-left:1.5rem}
+.directions .icon{color:var(--primary);margin-top:.15rem}
+.directions p{grid-column:2;color:#455e7c;line-height:1.5}
+@media(max-width:820px){.directions{padding:1.3rem;margin-top:1.15rem}.directions ol{grid-template-columns:1fr;gap:1rem}.directions li+li{border:0;padding-left:0}}
 .panel{background:white;border:1px solid #dce4f0;border-radius:17px;box-shadow:0 3px 7px #1e427806}
-.warm{display:grid;grid-template-columns:46% 54%;padding:1.7rem 0;align-items:center}
-.warmFig{padding:0 2.1rem;border-right:1px solid #d9e3ef}.warmFig svg{display:block;width:100%;margin:.78rem 0 -.3rem}
-.warmFig h3{font-size:1.08rem;letter-spacing:-.023em}.warmQ{padding:0 2.2rem}.warmQ h3{font-size:1.14rem;font-weight:650;line-height:1.42;letter-spacing:-.015em}
-.minigrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1.05rem}
 .pick{display:flex;gap:.8rem;padding:.68rem .82rem;justify-content:flex-start;text-align:left;border:1.5px solid #cedaea;font-weight:550;line-height:1.42;font-size:1rem;overflow-wrap:anywhere;background:#fff;min-width:0}
 .letter{display:inline-grid;place-items:center;width:1.82rem;height:1.82rem;flex:none;border-radius:50%;font-size:.86rem;font-weight:700;background:#eef3fa;color:#364e71}
 .pick:hover:not(:disabled){border-color:#789fdf;background:#f5f9ff}
-.pick.right,.good,.pick.right:hover{color:var(--good);background:#ecf9f5;border-color:#69b7a2}.pick.right .letter{background:var(--good);color:white}
-.pick.wrong,.wrong,.pick.wrong:hover{color:var(--bad);background:#fff3ee;border-color:#de988d}.pick.wrong .letter{background:var(--bad);color:white}
-.feedback{margin-top:.8rem;border-radius:9px;padding:.62rem .8rem;font-size:.94rem}
 footer{color:var(--muted);text-align:center;font-size:.811rem;margin:1.65rem auto 0;padding:0 .4rem}
 .note{margin:1rem 0;border-radius:12px;background:#e7f1ff;color:#183f70;padding:1rem 1.15rem;line-height:1.56}.warning{background:#fff5d7;color:#6e4a09}
 [data-focus]:focus,h1:focus{outline:none}.end{justify-content:flex-end}
@@ -88,37 +88,29 @@ table:has(th:nth-child(6)) :is(td,th){padding:.52em .43em}
 .exact{margin-top:.45rem}.exact summary{font-size:.88em;color:var(--primary);cursor:pointer;font-weight:600}.exact[open] summary{margin-bottom:.5em}
 .task{padding:1.45rem 1.6rem}.task h1{font-size:1.24rem;letter-spacing:-.018em}.task h1 span{font-size:.96rem;color:var(--muted);letter-spacing:0;font-weight:500}
 .task h2{font-size:1.23rem;line-height:1.42;letter-spacing:-.015em;margin:1.35rem 0;font-weight:650}
-.flag{border:1px solid #c9d7e9;color:#435c7f;padding:.47rem .78rem;font-size:.91rem}.flag[aria-pressed=true]{border-color:#d19a2a;color:#7d4a00;background:#fff5ce}
 .choices{display:grid;gap:.75rem}.answerrow{display:flex;gap:.42rem;align-items:center}.answerrow .pick{flex:1;min-height:58px}
 .pick.selected,.pick.selected:hover{border-color:#2868d5;background:#eff6ff;box-shadow:inset 0 0 0 1px #2868d5;color:#0f469f}.pick.selected .letter{color:white;background:var(--primary)}.pick.eliminated{background:#eef1f6;text-decoration:line-through;opacity:.7}
-.dismiss{padding:.55rem;color:#627694;font-size:.96rem}.dismiss[aria-pressed=true]{color:var(--primary)}.choiceFoot{margin-top:.8rem}.rationale{margin-bottom:0}.rationale h3,.nextstep h3{margin-bottom:.48rem;font-size:1.06rem}.rationale p{line-height:1.5}
+.dismiss{padding:.55rem;color:#627694;font-size:.96rem}.dismiss[aria-pressed=true]{color:var(--primary)}.choiceFoot{margin-top:.8rem}
 .testBottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);box-shadow:0 -4px 12px #172e5407;padding:.88rem 0;z-index:4}
 .testBottom button{min-width:112px}.testBottom .primary{min-width:128px}.footstat{font-size:.96rem;color:#1c467e;font-weight:650;display:flex;gap:1.05rem;align-items:center}
 .saveMessage{font-size:.84rem;color:var(--muted);font-weight:400}
 .zoomdlg{width:min(1050px,94vw)}.zoomdlg .dlgbody{padding:1rem 1.5rem}.zoomhead{margin-bottom:.8rem}.zoompan{overflow:auto;max-height:calc(90dvh - 196px);border:1px solid var(--line);border-radius:8px}
 #zoomCanvas{min-width:620px;padding:1.1em}#zoomCanvas .tabscroll{overflow:visible}
-.mapdlg{width:min(740px,94vw)}.filters{display:flex;gap:.32rem;flex-wrap:wrap;margin:1rem 0 1.15rem}
-.filters button{background:#eaf0f9;padding:.54rem .76rem;font-size:.9rem}.filters button.current{background:#1d4e9d;color:white}
-.qgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
-.cell{padding:.68rem .4rem;position:relative;border:1.5px solid #cddaea;line-height:1.4;border-radius:8px;font-size:1rem;color:#344f72}
-.cell.filled{border-color:#98baef;background:#e1edff;color:#13499f}.cell.here{box-shadow:inset 0 0 0 2px var(--primary)}
-.cell .icon{color:#9d5e00;position:absolute;right:3px;top:3px;width:.77rem;height:.77rem}.cell:hover{border-color:var(--primary)}
-.dialogend{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1.15rem}.dialogend .actions{margin:0}
+.carddlg{width:min(740px,94vw)}
 .inner{padding:2rem 0 3rem}.titleRow{margin-bottom:1.4rem}.titleRow h1{margin-top:.22rem}
 .totals{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(120deg,#102752,#184990);padding:1.6rem 0;border-radius:18px;color:white}
 .totals>div{padding:0 1.6rem}.totals>div+div{border-left:1px solid #ffffff42}.totals span{font-weight:550;font-size:.94rem;color:#ebf3ff}
 .totals strong{display:block;font-size:2.18rem;letter-spacing:-.04em;line-height:1.3;margin:.12rem 0}.totals>div:first-child strong{color:#ffd256}.totals small{color:#d8e6ff}
 .reportActions{margin:1.25rem 0}.reportGrid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
-.reportGrid .panel,.breakdown,.guide .panel{padding:1.5rem 1.7rem}
-.reportGrid h2,.breakdown h2{font-size:1.28rem;margin-bottom:.3rem}
-.skillbar{margin-top:1rem;font-size:.94rem}.skillbar .track{margin-top:.33rem}.track{height:9px;border-radius:5px;background:#e6edf8;overflow:hidden}.track>div{height:100%;background:#2e67c7;border-radius:5px}.skillbar .link{padding:0;text-align:left;font-size:1rem}
-.reportGrid .panel:first-child .skillbar{margin-top:1.6rem}.reportGrid .panel:first-child .track>div{background:teal}.nextstep{padding:1.35rem 1.55rem;margin:1.3rem 0}.nextstep .link{padding:.15rem .25rem}.nextstep .light{margin-top:.8rem}
-.answerkey{display:flex;gap:.7rem;margin:1rem 0}.breakdown .qgrid{grid-template-columns:repeat(10,minmax(0,1fr))}.cell.right{color:var(--good);background:#ecf9f5;border-color:#69b7a2}
+.reportGrid .panel,.guide .panel{padding:1.5rem 1.7rem}
+.reportGrid h2{font-size:1.28rem;margin-bottom:.3rem}
+.skillbar{margin-top:1rem;font-size:.94rem}.skillbar .track{margin-top:.33rem}.track{height:9px;border-radius:5px;background:#e6edf8;overflow:hidden}.track>div{height:100%;background:#2e67c7;border-radius:5px}
+.reportGrid .panel:first-child .skillbar{margin-top:1.6rem}.reportGrid .panel:first-child .track>div{background:teal}
 .guide{max-width:850px}.guide .panel+.panel{margin-top:1.25rem}.guide h2{margin:.25rem 0 .85rem;font-size:1.4rem}.guide .tabscroll{margin:1.2rem 0}.guide td:last-child{text-align:left}.guide .note{margin-bottom:0}
 .histrow{padding:1rem 1.3rem;display:grid;grid-template-columns:2.2fr 1fr 1fr 150px;align-items:center;gap:1rem}.histrow+.histrow{border-top:1px solid var(--line)}.empty{text-align:center;padding:3.5rem 1.5rem}.empty .icon{width:2.8rem;height:2.8rem;color:var(--primary);margin-bottom:.9rem}.empty p{margin:.8rem 0 1.25rem;color:var(--muted)}
 @media(max-width:1040px){
  .heroCopy{width:64%}.heroArt{width:43%;right:0}.hero{min-height:270px}.meta span+span{margin-left:.78rem;padding-left:.78rem}.meta{font-size:.95rem}.hero .actions{margin-top:1.65rem}
- .warmFig,.warmQ{padding:0 1.45rem}.warm{grid-template-columns:44% 56%}.warmQ h3{font-size:1.05rem}
+
  .work{gap:1rem;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.task,.panelhead,.figureBody{padding:1rem 1.15rem}.task h2{font-size:1.1rem}
  .totals>div{padding:0 1rem}.subject{display:none}.tabs{margin-left:1.5rem}.wide{width:95%}
 }
@@ -127,11 +119,11 @@ table:has(th:nth-child(6)) :is(td,th){padding:.52em .43em}
  .heroCopy{width:68%;padding:1.7rem 0 1.9rem 4%}.heroArt{width:40%;right:-1%}.hero button{font-size:.92rem;padding:.75rem .88rem;min-height:44px}
  .meta{font-size:.85rem}.meta svg{width:1.1rem}.meta span+span{padding-left:.55rem;margin-left:.55rem}
  .home{padding-top:1.5rem}.hero h1{font-size:2.45rem}
- .warm{display:block;padding:1.35rem 0}.warmFig{padding-bottom:1.2rem;border:none}.warmFig svg{max-width:520px;margin:.6rem auto 0}
+
  .work{display:flex;flex-direction:column;gap:1rem;padding-top:1rem}.work>section{width:100%}figure>svg{max-width:600px;margin:auto}.zoompan svg{max-width:none}
  .histrow{grid-template-columns:1fr 1fr 1fr}.histrow>div:first-child{grid-column:span 3}
  .totals{grid-template-columns:1fr 1fr;gap:1.15rem 0}.totals>div:nth-child(3){border:none}
- .reportGrid{grid-template-columns:1fr}.breakdown .qgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .reportGrid{grid-template-columns:1fr}
 }
 @media(max-width:690px){
  .topbar:not(.testTop)>.row{min-height:0;position:relative;padding-top:.72rem;display:block}
@@ -140,36 +132,38 @@ table:has(th:nth-child(6)) :is(td,th){padding:.52em .43em}
  .hero{min-height:0;border-radius:16px}.heroArt{width:32%;top:26%;right:-.4%}.heroCopy{width:100%;padding:1.6rem 1.2rem}
  .hero h1{font-size:clamp(1.85rem,6.7vw,2.55rem);margin:.45rem 0 1.4rem}.kicker,.hero .kicker{font-size:.7rem}.hero .kicker:before{width:14px}
  .hero .actions{gap:.6rem;margin-top:1.45rem}.hero button{font-size:.89rem;flex:1;padding:.8rem .5rem}.meta span{gap:.31rem}.meta{font-size:.86rem}.hero .meta svg{width:1rem}
- .warmQ,.warmFig{padding-left:1.1rem;padding-right:1.1rem}.homeHead h2{font-size:1.18rem}.homeHead .tag{display:none}
- .homeHead{margin-top:1.25rem;margin-bottom:.58rem}.homeHead .link{padding-right:0}.home{padding-top:1rem}
- .task h1{font-size:1.11rem}.task h2{margin:1rem 0}.minigrid .pick{font-size:.91rem;padding:.55rem .52rem;gap:.45rem}
+
+ .home{padding-top:1rem}
+ .task h1{font-size:1.11rem}.task h2{margin:1rem 0}
  .testTop>.row{min-height:60px}.testTop .brand>span{display:none}.testTop .tools{gap:.24rem}.tools button{padding:.56rem .65rem;font-size:.9rem}
  .testBottom button,.testBottom .primary{font-size:.9rem;min-width:0;padding:.7rem .8rem}.saveMessage{display:none}.footstat{font-size:.82rem;max-width:95px;line-height:1.2}
  .testBottom .actions{gap:.42rem}.testBottom{padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom))}
  .wide{width:93%}.task,.figureBody,.panelhead{padding:1rem}.work{padding-bottom:7rem}.panelhead h2{font-size:1.2rem}.dismiss{padding:.48rem}
  .dlgtitle{padding:.85rem 1rem}.dlgbody,.zoomdlg .dlgbody{padding:1rem}.dlgtitle h2{font-size:1.18rem}.dlgbody .actions{flex-wrap:wrap}
- .qgrid,.breakdown .qgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}.filters button{padding:.44rem .63rem;font-size:.8rem}.dialogend{gap:1rem}
- .reportGrid .panel,.breakdown,.guide .panel{padding:1.25rem}.inner{padding:1.3rem 0}h1{font-size:1.75rem}.totals strong{font-size:1.75rem}.totals span,.totals small{font-size:.82rem}.reportActions .actions{gap:.4rem}
+
+ .reportGrid .panel,.guide .panel{padding:1.25rem}.inner{padding:1.3rem 0}h1{font-size:1.75rem}.totals strong{font-size:1.75rem}.totals span,.totals small{font-size:.82rem}.reportActions .actions{gap:.4rem}
  .histrow{padding:1rem;gap:.6rem}.histrow button{padding:.58rem;font-size:.84rem}.histrow .small{font-size:.8rem}
 }
 @media(max-width:430px){
  .heroArt{width:31%;right:-3%;top:21%}.hero h1{font-size:clamp(1.7rem,7.35vw,1.95rem)}.hero .kicker{font-size:.63rem;letter-spacing:.085em}
  .meta{font-size:.79rem}.meta span+span{padding-left:.42rem;margin-left:.42rem}.hero .meta svg{width:.92rem}.heroCopy{padding:1.4rem 1rem}.hero button{font-size:.85rem}.hero button svg{display:none}
- .warmFig h3{font-size:1rem}.warmQ h3{font-size:1rem}.tabs{gap:.75rem}.letter{width:1.5rem;height:1.5rem}
- .minigrid .pick{font-size:.875rem;padding:.6rem .44rem}.minigrid{gap:.45rem}.homeHead .link{font-size:.82rem}
+ .tabs{gap:.75rem}.letter{width:1.5rem;height:1.5rem}
+
  .zoomhead .small{font-size:.8rem}.tools button{font-size:.85rem}.reportActions button{font-size:.86rem}.totals>div{padding:0 .8rem}
 }
-@media(max-width:369px){.heroArt{display:none}.meta svg{display:none}.meta{font-size:.75rem}.hero button{font-size:.8rem}.minigrid{grid-template-columns:1fr}.testBottom button,.testBottom .primary{padding:.6rem;font-size:.83rem}.brand>svg{width:30px;height:30px}.tools button{padding:.45rem}.mode span{max-width:115px}}
+@media(max-width:369px){.heroArt{display:none}.meta svg{display:none}.meta{font-size:.75rem}.hero button{font-size:.8rem}.testBottom button,.testBottom .primary{padding:.6rem;font-size:.83rem}.brand>svg{width:30px;height:30px}.tools button{padding:.45rem}.mode span{max-width:115px}}
+@media(max-width:430px){.tabs{gap:.48rem}.tabs button{font-size:.86rem;padding-inline:.2rem}.testBottom button,.testBottom .primary{padding-inline:.65rem}.testTop .tools .ticker{padding-inline:.42rem}.testTop .tools button{padding-inline:.55rem}.testTop .ticker svg{display:none}.testBottom .actions{gap:.3rem}.footstat{flex:1}.testBottom .wide{gap:.2rem}}
+@media(max-width:350px){.tabs button{font-size:.8rem}.testTop .tools button{font-size:.8rem;padding-inline:.4rem}.testBottom button,.testBottom .primary{font-size:.79rem;padding-inline:.48rem}.testBottom .footstat{font-size:.77rem}}
 @media print{
  @page{size:letter;margin:.48in}body,:root{background:white;color:#152f52;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .noprint,.tabs,.mode,.testBottom,#sync,dialog,dialog::backdrop{display:none!important}.shell{width:100%}.topbar>.row{min-height:50px}.inner{padding-top:1rem}
- .totals{grid-template-columns:repeat(4,1fr);background:white;color:#132e59;border:1px solid #abc}.totals *,.totals>div:first-child strong{color:#173760!important}.reportGrid{grid-template-columns:1fr 1fr}.reportGrid .panel{padding:1rem}.panel,.totals,.note{break-inside:avoid}.topbar{display:block}.brand{display:flex!important}.titleRow:after{content:"Name  _______________________   Block  ______"}.skillbar .link{color:var(--navy)}.reportActions{margin:.6rem 0}
+ .totals{grid-template-columns:repeat(4,1fr);background:white;color:#132e59;border:1px solid #abc}.totals *,.totals>div:first-child strong{color:#173760!important}.reportGrid{grid-template-columns:1fr 1fr}.reportGrid .panel{padding:1rem}.panel,.totals,.note{break-inside:avoid}.topbar{display:block}.brand{display:flex!important}.titleRow:after{content:"Name  _______________________   Block  ______"}.reportActions{margin:.6rem 0}
 }
 .estimate{padding:1rem 1.2rem;border:1px solid #d6e1f0;background:white;border-radius:13px;margin-top:1rem}.estimate p{font-size:.95rem;color:#354f70}
 .miniStats{margin-top:.8rem;display:flex;gap:.7rem 1.5rem;flex-wrap:wrap;font-size:.92rem}.miniStats b{color:#164d9c;margin-left:.26rem}
 .filename{display:block;font-size:1rem;font-weight:600;margin:.9rem 0}.filename input{display:block;padding:.7rem;margin-top:.32rem;width:100%;border:1px solid #96b0d6;border-radius:8px}
 #filename,#cardSaved{overflow-wrap:anywhere} .histrow strong{display:inline-block;color:#154da9;font-size:1.25rem}
-@media print{.estimate{padding:.75rem}.titleRow{margin-bottom:.9rem}.reportGrid .skillbar{margin-top:.65rem!important}.reportGrid .small{display:none}.nextstep{margin:.6rem 0;padding:.9rem}}
+@media print{.estimate{padding:.75rem}.titleRow{margin-bottom:.9rem}.reportGrid .skillbar{margin-top:.65rem!important}.reportGrid .small{display:none}}
 
 </style>
 </head>
@@ -226,16 +220,15 @@ table:has(th:nth-child(6)) :is(td,th){padding:.52em .43em}
 <script>
 'use strict';
 const SCHOOL=false;
-/* CurioForge Graphic Literacy • original workplace scenarios, edition 1
-   The first choice in the bank is the key. At runtime all four positions are shuffled. */
+/* CurioForge Graphic Literacy • original workplace scenarios, timed edition 1.1 */
 function buildBank() {
   const bank={}, count={};
   const row=s=>s.split('|');
-  function q(level,skill,text,key,other,why) {
+  function q(level,skill,text,key,other) {
     const choices=[key,...other].map(String);
     if (choices.length!==4 || new Set(choices).size!==4 || choices.some(c=>!c||c==='undefined'))
       throw Error('Invalid choices: '+text+' '+choices);
-    return {level,skill,text,choices,why};
+    return {level,skill,text,choices};
   }
   function add(pool,title,context,figs,...items) {
     const id=pool+((count[pool]||0)+1); count[pool]=(count[pool]||0)+1;
@@ -251,7 +244,7 @@ function buildBank() {
   const pages=['Mon','Tue','Wed','Thu','Fri'];
   const stages=['1','2','3','4','5','6'];
   const letters=['A','B','C','D'];
-  const ask=(level,skill,text,key,list,why)=>q(level,skill,text,key,others(list,key).slice(0,3),why);
+  const ask=(level,skill,text,key,list)=>q(level,skill,text,key,others(list,key).slice(0,3));
 
   // One-step lookups. Select three distinct types on each form.
   [
@@ -262,7 +255,7 @@ function buildBank() {
   ].forEach(([name,title,l,v,i,unit])=>{
     const labels=row(l);
     add('Sbar',name,'You are checking the totals for yesterday.',[bars(title,labels,v)],
-      ask(3,'F','How many '+unit+' are listed for '+labels[i]+'?',v[i],v,'Read the end of the '+labels[i]+' bar. Its label shows '+v[i]+' '+unit+'.'));
+      ask(3,'F','How many '+unit+' are listed for '+labels[i]+'?',v[i],v));
   });
   [
     ['Uniform pickup','Team|Locker|Pickup time',[['Track','L-6','9:20 AM'],['Tennis','L-3','9:45 AM'],['Soccer','L-8','10:10 AM'],['Swim','L-2','10:35 AM']],2,1,'Which locker holds the Soccer uniforms?'],
@@ -270,13 +263,13 @@ function buildBank() {
     ['Community workshop','Session|Room|Start',[['Lettering','B12','1:10 PM'],['Collage','B17','1:25 PM'],['Ceramics','A03','1:45 PM'],['Drawing','A11','2:15 PM']],3,2,'When does Drawing begin?'],
     ['Stage crew','Job|Lead|Radio',[['Lights','Mira',4],['Sound','Jules',2],['Props','Kai',7],['Video','Rey',3]],0,1,'Who leads the Lights crew?']
   ].forEach(([name,h,r,i,j,stem])=>add('Stable',name,'Use the posted schedule for today.',[table('Today’s assignments',h,r)],
-      ask(3,'F',stem,r[i][j],r.map(x=>x[j]),'Read across the '+r[i][0]+' row to the '+row(h)[j]+' column. It lists '+r[i][j]+'.')));
+      ask(3,'F',stem,r[i][j],r.map(x=>x[j]))));
   [
     ['Irrigation tank','Water level','liters',400,260,[240,280,300]],
     ['Paper mill','Roll speed','m/min',100,35,[30,40,65]],
     ['Storage room','Relative humidity','percent',100,55,[50,60,45]]
   ].forEach(([name,title,unit,max,value,alts])=>add('Sdial',name,'The shift log needs the current reading.',[{type:'dial',title,unit,max,value}],
-      q(3,'F','What reading should you enter in '+unit+'?',value,alts,'Each small interval is '+max/20+' '+unit+'. The pointer is one tick above '+(value-max/20)+', at '+value+'.')));
+      q(3,'F','What reading should you enter in '+unit+'?',value,alts)));
   [
     ['Gallery setup','Receive art|Log pieces|Hang artwork|Place labels|Open gallery',1],
     ['Badge printing','Import names|Check spelling|Print badges|Cut badges|Sort by team',2],
@@ -284,7 +277,7 @@ function buildBank() {
   ].forEach(([title,s,i])=>{
     const steps=row(s);
     add('Sflow',title,'Follow the posted steps in order.',[{type:'steps',title:'Work sequence',steps}],
-      ask(3,'F','Which step comes immediately after “'+steps[i]+'”?',steps[i+1],steps,'The next box after “'+steps[i]+'” is “'+steps[i+1]+'.”'));
+      ask(3,'F','Which step comes immediately after “'+steps[i]+'”?',steps[i+1],steps));
   });
   [
     ['Museum floor','Studio|Theater|Lobby|Shop|Office|Gallery',1],
@@ -294,7 +287,7 @@ function buildBank() {
   ].forEach(([title,rooms,i])=>{
     const names=row(rooms);
     add('Smap',title,'You are updating the room directory.',[{type:'plan',title:'First floor',names}],
-      ask(3,'F','What room number is assigned to '+names[i]+'?',101+i,names.map((_,n)=>101+n),'Find '+names[i]+' on the floor plan. Its room number is '+(101+i)+'.'));
+      ask(3,'F','What room number is assigned to '+names[i]+'?',101+i,names.map((_,n)=>101+n)));
   });
 
   // Low-moderate exhibits. Two linked questions per exhibit.
@@ -310,8 +303,8 @@ function buildBank() {
     const start=['6:20','8:15','6:45','7:15','7:50'],end=['10:40','9:15','11:10','9:55','10:20'];
     const data=labels.map((v,i)=>[v,tags[i],start[i],end[i]]);
     add('A',name,'All times on this morning’s schedule are AM.',[table('Morning schedule',h,data)],
-      ask(3,'F','Which '+unit+' is assigned to '+labels[k]+'?',tags[k],tags,'Read across from '+labels[k]+' to the '+unit+' column to find '+tags[k]+'.'),
-      ask(4,'F','Which '+row(h)[0].toLowerCase()+' has '+rule+'?',labels[j],labels,'Compare the '+row(h)[n===2?3:2]+' times. '+labels[j]+' at '+(n===2?end[j]:start[j])+' AM matches '+rule+'.'));
+      ask(3,'F','Which '+unit+' is assigned to '+labels[k]+'?',tags[k],tags),
+      ask(4,'F','Which '+row(h)[0].toLowerCase()+' has '+rule+'?',labels[j],labels));
   });
   [
     ['Store traffic','Customers entering each day','customers',45,5],
@@ -323,15 +316,15 @@ function buildBank() {
     const pattern=[[0,2,4,3,5],[4,3,1,2,0],[2,0,3,4,1],[3,5,1,0,2],[5,2,4,1,0]][n];
     const v=pattern.map(a=>a*u+b);
     const peaks=['The count rises twice, dips, then rises.','The count falls twice, rises, then falls.','The count falls, rises twice, then falls.','The count rises, falls twice, then rises.','The count falls, rises, then falls twice.'];
-    const max=Math.max(...v), limit=[3,2,2,2,3][n]*u+b;
+    const limit=[3,2,2,2,3][n]*u+b;
     const hits=pages.filter((_,i)=>v[i]>limit);
     const pairs=[];
     for(let i=0;i<4;i++)for(let j=i+1;j<5;j++)pairs.push(pages[i]+' and '+pages[j]);
     const ka=hits.join(' and ');
     const otherPairs=ordered(pairs,n).filter(s=>s!==ka&&hits.some(d=>s.includes(d))).slice(0,3);
     add('B',name,'The manager reviews this week’s shift records.',[lines(title,pages,[unit,v])],
-      ask(4,'T','Which description follows the count from Monday through Friday?',peaks[n],rotate(peaks,n+1),'Read the values in time order. They are '+v.join(', ')+'. '+peaks[n]),
-      q(4,'D','A supervisor reviews each day with more than '+limit+' '+unit+'. Which two days qualify?',ka,otherPairs,'Only '+hits.map(d=>d+' ('+v[pages.indexOf(d)]+')').join(' and ')+' exceed '+limit+'. A count equal to the cutoff does not qualify.'));
+      ask(4,'T','Which description follows the count from Monday through Friday?',peaks[n],rotate(peaks,n+1)),
+      q(4,'D','A supervisor reviews each day with more than '+limit+' '+unit+'. Which two days qualify?',ka,otherPairs));
   });
   [
     ['Cafe service','Orders filled','Counter','Mobile',25,5],
@@ -346,16 +339,16 @@ function buildBank() {
     const messages=['The '+a+' line moves from behind to ahead between Tue and Wed.','The lines start even, then the '+a+' line stays ahead.','The '+b+' line stays ahead by the same amount all week.','The '+a+' line catches '+b+' on Wed and moves ahead on Thu.', 'The counts tie on Tue and Wed, then '+b+' pulls ahead.'];
     const day=[1,4,0,3,4][n];const higher=v[day]>w[day]?a:b;
     add('C',name,'The two lines show totals for the same five workdays. Where the values match, the markers overlap.',[lines(title,pages,[a,v],[b,w])],
-      q(4,'F','On '+pages[day]+', which series had the larger total, and by how much?',higher+' by '+Math.abs(dif[day]),[(higher===a?b:a)+' by '+Math.abs(dif[day]),higher+' by '+(Math.abs(dif[day])+u),'They were equal.'],'On '+pages[day]+', '+a+' records '+v[day]+' and '+b+' records '+w[day]+'. The difference is '+Math.abs(dif[day])+'.'),
-      ask(5,'T','Which statement correctly compares the two lines?',messages[n],messages,'Compare '+a+' minus '+b+' each day. The differences are '+dif.join(', ')+'. '+messages[n]));
+      q(4,'F','On '+pages[day]+', which series had the larger total, and by how much?',higher+' by '+Math.abs(dif[day]),[(higher===a?b:a)+' by '+Math.abs(dif[day]),higher+' by '+(Math.abs(dif[day])+u),'They were equal.']),
+      ask(5,'T','Which statement correctly compares the two lines?',messages[n],messages));
   });
   [
-    ['Production hours','Task|Hours','Proofs|Layout|Printing|Finishing',[15,40,25,20],22,'hours','show each task’s share of all 100 hours','A pie chart with one slice per task','Each task accounts for part of one fixed total.'],
-    ['Supply count','Item|Cases','Tape|Paper|Film|Ink',[24,33,18,26],26,'cases','compare exact counts with bars that start at zero','A bar chart with an item on each row','The item types are separate categories with comparable counts.'],
-    ['Front desk','Week|Visits','Week 1|Week 2|Week 3|Week 4',[162,181,155,192],170,'visits','show how visits change from one week to the next','A line graph with weeks in order','The weeks form a time sequence, so connected points make changes easy to see.'],
-    ['Commute study','Miles|Minutes','4|7|11|8',[14,23,32,16],20,'minutes','see whether longer distances tend to go with longer times','A scatter plot with miles and minutes as axes','Each trip supplies two numbers. Plotting them as a pair makes their relationship visible.'],
-    ['Gallery staffing','Room|Seats','East|West|South|North',[48,32,64,27],40,'seats','help a visitor find the rooms and the doors connecting them','A labeled floor plan with doors marked','A floor plan can show relative position and door locations. Counts alone cannot show the route.']
-  ].forEach(([name,h,ls,vals,cut,unit,goal,answer,why],n)=>{
+    ['Production hours','Task|Hours','Proofs|Layout|Printing|Finishing',[15,40,25,20],22,'hours','show each task’s share of all 100 hours','A pie chart with one slice per task'],
+    ['Supply count','Item|Cases','Tape|Paper|Film|Ink',[24,33,18,26],26,'cases','compare exact counts with bars that start at zero','A bar chart with an item on each row'],
+    ['Front desk','Week|Visits','Week 1|Week 2|Week 3|Week 4',[162,181,155,192],170,'visits','show how visits change from one week to the next','A line graph with weeks in order'],
+    ['Commute study','Miles|Minutes','4|7|11|8',[14,23,32,16],20,'minutes','see whether longer distances tend to go with longer times','A scatter plot with miles and minutes as axes'],
+    ['Gallery staffing','Room|Seats','East|West|South|North',[48,32,64,27],40,'seats','help a visitor find the rooms and the doors connecting them','A labeled floor plan with doors marked']
+  ].forEach(([name,h,ls,vals,cut,unit,goal,answer],n)=>{
     const labels=row(ls), under=labels.filter((v,i)=>vals[i]<cut), eligible=labels.filter((v,i)=>vals[i]>=cut);
     let pairs=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)pairs.push(labels[i]+' and '+labels[j]);
     const names=['tasks','items','weeks','trip distances (in miles)','rooms'][n];
@@ -367,20 +360,20 @@ function buildBank() {
       ['A bar chart of seats per room','A table of room names in alphabetical order','A pie chart showing each room’s share of seats']
     ];
     add('D',name,'A supervisor is preparing a short report.',[table('Report data',h,labels.map((l,i)=>[l,vals[i]]))],
-      ask(4,'D','Which two '+names+' meet a minimum of '+cut+' '+unit+'?',eligible.join(' and '),pairs,'A minimum includes the cutoff. The qualifying rows are '+eligible.map(s=>s+' ('+vals[labels.indexOf(s)]+')').join(' and ')+'.'),
-      q(5,'R','The supervisor wants to '+goal+'. Which graphic would work best?',answer,alts[n],why));
+      ask(4,'D','Which two '+names+' meet a minimum of '+cut+' '+unit+'?',eligible.join(' and '),pairs),
+      q(5,'R','The supervisor wants to '+goal+'. Which graphic would work best?',answer,alts[n]));
   });
   [
-    ['Returns desk','Receipt present?','Within 30 days?','Look up order','Issue refund','Offer credit','A customer has a receipt for a purchase made 42 days ago.',2,'The receipt is present, but 42 days exceeds the 30-day window.'],
-    ['Artwork review','File opens?','Fonts included?','Request new file','Send proof','Request fonts','The client’s file opens and all fonts are included.',1,'Both checks are yes, so the path ends at Send proof.'],
-    ['Mailroom','Address readable?','Local ZIP code?','Verify address','Local bin','Regional bin','A label is readable and the ZIP code is outside the local area.',2,'Follow Yes for a readable label and No for a local ZIP code.'],
-    ['Equipment checkout','Reservation found?','ID matches?','Open request','Release kit','Contact lead','A visitor has an ID, but the desk cannot find a reservation.',0,'The first check fails. The path ends before the ID check.'],
-    ['Archive intake','Record complete?','Digital copy exists?','Return form','File original','Scan record','A complete form arrives with an existing digital copy.',1,'Both decision boxes have a Yes answer. No additional scan is needed.']
-  ].forEach(([title,first,second,no,yes,alt,caseText,k,why],n)=>{
+    ['Returns desk','Receipt present?','Within 30 days?','Look up order','Issue refund','Offer credit','A customer has a receipt for a purchase made 42 days ago.',2],
+    ['Artwork review','File opens?','Fonts included?','Request new file','Send proof','Request fonts','The client’s file opens and all fonts are included.',1],
+    ['Mailroom','Address readable?','Local ZIP code?','Verify address','Local bin','Regional bin','A label is readable and the ZIP code is outside the local area.',2],
+    ['Equipment checkout','Reservation found?','ID matches?','Open request','Release kit','Contact lead','A visitor has an ID, but the desk cannot find a reservation.',0],
+    ['Archive intake','Record complete?','Digital copy exists?','Return form','File original','Scan record','A complete form arrives with an existing digital copy.',1]
+  ].forEach(([title,first,second,no,yes,alt,caseText,k],n)=>{
     const outcomes=[no,yes,alt,'Repeat both checks'];
     add('E',title,'Follow the decision path from the top.',[{type:'flow',title:'Desk procedure',first,second,no,yes,alt}],
-      q(4,'F','You answered Yes to the first check. Which question comes next?' ,second,[first,'Supervisor available?','End of shift?'],'The Yes branch from the first box leads to “'+second+'”'),
-      ask(5,'D',caseText+' What should you do?',outcomes[k],outcomes,why));
+      q(4,'F','You answered Yes to the first check. Which question comes next?' ,second,[first,'Supervisor available?','End of shift?']),
+      ask(5,'D',caseText+' What should you do?',outcomes[k],outcomes));
   });
   // High-moderate exhibits with three questions.
   [
@@ -396,11 +389,11 @@ function buildBank() {
     const spec=labels.map((l,i)=>[l,letters[i]+codes[i],nums[i]*m,stations[groups[i]]]);
     const dir=r.map((j,i)=>[letters[j]+codes[j],place+' '+(i+1),['AM','PM','AM','AM','PM','PM'][i]]);
     const a=(n+1)%6,b=(n+4)%6,match=dir[r.indexOf(b)],d=groups[nums.indexOf(12)],target=stations[d];
-    
+
     add('I',title,'The code links each request to its assigned work area.',[table('Requests',kind+'|Code|'+what+'|Team',spec),table('Assignments','Code|Location|Shift',dir)],
-      ask(4,'F','How many '+what.toLowerCase()+' does the '+labels[a]+' request list?',nums[a]*m,nums.map(v=>v*m),'Read the '+what+' column in the '+labels[a]+' row. The entry is '+nums[a]*m+'.'),
-      ask(5,'F','Which location handles the '+labels[b]+' request?',match[1],dir.map(v=>v[1]),'The code for '+labels[b]+' is '+spec[b][1]+'. The same code appears beside '+match[1]+' in Assignments.'),
-      ask(5,'T','Which team handles both the largest and the second-largest requests?',target,stations.concat('No single team'),'The two highest counts are '+12*m+' and '+10*m+'. Their rows both list '+target+'.'));
+      ask(4,'F','How many '+what.toLowerCase()+' does the '+labels[a]+' request list?',nums[a]*m,nums.map(v=>v*m)),
+      ask(5,'F','Which location handles the '+labels[b]+' request?',match[1],dir.map(v=>v[1])),
+      ask(5,'T','Which team handles both the largest and the second-largest requests?',target,stations.concat('No single team')));
   });
   [
     ['Meeting spaces','Room','Seats','Projector','Elm|Lake|Main|Bay|Oak|Hill',30,10,'a presentation'],
@@ -416,9 +409,9 @@ function buildBank() {
     const amount=cost+10;
 
     add('J',title,'Plan '+purpose+'. Rates are in dollars per hour. Friday uses the weekday rate.',[table('Equipment and hourly rates',type+'|'+capacity+'|'+feature+'|Fri. open|Weekday|Weekend',pick)],
-      ask(5,'D','You need '+min+' '+capacity.toLowerCase()+', '+needFeature+' and Friday availability. Which option costs the least?',names[1],ordered(names,n),'Only '+names[1]+' and '+names[5]+' meet all three conditions. Their weekday rates are $'+amount+' and $'+(cost+20)+' per hour.'),
-      q(5,'T','What pattern holds for every row when you compare weekend and weekday rates?',n%2?'Only options with '+needFeature+' add $15.':'Every weekend rate is $10 higher.',[n%2?'Every rate rises by $10.':'Only options with '+needFeature+' add $10.','The weekend rate is lower for the largest option.','Options with the same capacity always have the same rate.'],n%2?'Subtract the weekday rate in each row. The increase is $15 with '+needFeature+' and $5 without it.':'In all six rows the weekend rate minus the weekday rate is $10.'),
-      q(6,'D','The lead chose '+names[1]+' for Friday. Which fact explains why the cheapest Friday options cannot replace it if all '+min+' '+capacity.toLowerCase()+' and '+needFeature+' are required?',names[0]+' is too small and '+names[4]+' lacks '+needFeature+'.',[names[0]+' and '+names[4]+' are both unavailable.',names[4]+' is too small and '+names[0]+' lacks '+needFeature+'.','Both cheaper $'+cost+' options meet all requirements.'],'The two $'+cost+' rows are '+names[0]+' and '+names[4]+'. The first holds just '+(min-u)+' and the other has no '+feature.toLowerCase()+'.'));
+      ask(5,'D','You need '+min+' '+capacity.toLowerCase()+', '+needFeature+' and Friday availability. Which option costs the least?',names[1],ordered(names,n)),
+      q(5,'T','What pattern holds for every row when you compare weekend and weekday rates?',n%2?'Only options with '+needFeature+' add $15.':'Every weekend rate is $10 higher.',[n%2?'Every rate rises by $10.':'Only options with '+needFeature+' add $10.','The weekend rate is lower for the largest option.','Options with the same capacity always have the same rate.']),
+      q(6,'D','The lead chose '+names[1]+' for Friday. Which fact explains why the cheapest Friday options cannot replace it if all '+min+' '+capacity.toLowerCase()+' and '+needFeature+' are required?',names[0]+' is too small and '+names[4]+' lacks '+needFeature+'.',[names[0]+' and '+names[4]+' are both unavailable.',names[4]+' is too small and '+names[0]+' lacks '+needFeature+'.','Both cheaper $'+cost+' options meet all requirements.']));
   });
   [
     ['Parcel hub','Parcels by shift','Morning','Evening',10],
@@ -433,9 +426,9 @@ function buildBank() {
     const op=pages[same[0]]+' and '+pages[same[1]];
     const day=(target+2)%5;
     add('K',title,'Each stacked bar combines two counts for one day.',[plot('stack',sub,pages,[[a,one],[b,two]])],
-      ask(5,'F','Which day had the largest combined count?',pages[target],pages,'Add the two parts of each bar. From Monday through Friday the totals are '+sums.join(', ')+'.'),
-      ask(5,'D','The supervisor checks days when the two counts are equal. Which day qualifies?',pages[one.indexOf(5*u)],pages,'Both segments are '+5*u+' on '+pages[one.indexOf(5*u)]+'. The other bars have different segment sizes.'),
-      q(6,'T','Which two days had the same total but different contributions from '+a+'?',op,[pages[target]+' and '+pages[day],pages[(target+1)%5]+' and '+pages[(target+2)%5],pages[target]+' and '+pages[(target+3)%5]],'Both '+op+' total '+10*u+'. Their '+a+' counts differ, at '+one[same[0]]+' and '+one[same[1]]+'.'));
+      ask(5,'F','Which day had the largest combined count?',pages[target],pages),
+      ask(5,'D','The supervisor checks days when the two counts are equal. Which day qualifies?',pages[one.indexOf(5*u)],pages),
+      q(6,'T','Which two days had the same total but different contributions from '+a+'?',op,[pages[target]+' and '+pages[day],pages[(target+1)%5]+' and '+pages[(target+2)%5],pages[target]+' and '+pages[(target+3)%5]]));
   });
   // Difficult exhibits with several variables or linked reference graphics.
   [
@@ -455,9 +448,9 @@ function buildBank() {
     const pair=labels[hi]+' / '+labels[lo];
     const p=x=>x+'%',month=labels[i];
     add('M',name,'Bars use the left scale. The line uses the right scale. Each column covers one month.',[plot('combo','Monthly operations',labels,[[volume,vals],[rate+' (%)',pct]]),table('Internal targets','Measure|Target|Review cycle',[[volume,'At least '+(u*7),'Monthly'],[rate,'At most 5%','Monthly']])],
-      ask(5,'F','What percentage of '+volume.toLowerCase()+' '+['were rejected','were unresolved','were late','were returned late','were canceled'][n]+' in '+month+'?',p(pct[i]),pct.map(p),'At '+month+', trace the line marker to the right-hand scale. It shows '+p(pct[i])+'.'),
-      ask(6,'T','During which interval did volume increase the most among intervals when the '+term+' fell?',intervals[k],intervals,'From '+intervals[k]+', volume rose from '+vals[k]+' to '+vals[k+1]+' while the rate dropped from '+p(pct[k])+' to '+p(pct[k+1])+'. No other falling-rate interval gained as much volume.'),
-      q(6,'R','A report needs two markers, one for the highest volume and one for the lowest '+term+'. Which pair of month labels is accurate, in that order?',pair,[labels[(hi+1)%6]+' / '+labels[lo],labels[hi]+' / '+labels[(lo+2)%6],labels[(hi+3)%6]+' / '+labels[(lo+4)%6]],'The tallest bar is '+vals[hi]+' in '+labels[hi]+'. The lowest line marker is '+p(pct[lo])+' in '+labels[lo]+'. Read each against its own axis.'));
+      ask(5,'F','What percentage of '+volume.toLowerCase()+' '+['were rejected','were unresolved','were late','were returned late','were canceled'][n]+' in '+month+'?',p(pct[i]),pct.map(p)),
+      ask(6,'T','During which interval did volume increase the most among intervals when the '+term+' fell?',intervals[k],intervals),
+      q(6,'R','A report needs two markers, one for the highest volume and one for the lowest '+term+'. Which pair of month labels is accurate, in that order?',pair,[labels[(hi+1)%6]+' / '+labels[lo],labels[hi]+' / '+labels[(lo+2)%6],labels[(hi+3)%6]+' / '+labels[(lo+4)%6]]));
   });
   [
     ['Exhibit hall','booth','Display wall','Vendor',20,'Entry','East'],
@@ -471,11 +464,11 @@ function buildBank() {
     const v=order.map((x,j)=>[ids[x],min+[4,-2,0,6,8,4,-4,10][j],['No','Yes','Yes','Yes','Yes','Yes','No','Yes'][j],['Open','Open','Open','Held','Open','Held','Open','Open'][j]]);
     const list=[...v].sort((a,b)=>a[0].localeCompare(b[0])),best=v[2][0],keys=v.map(r=>r[0]);
     const low=v[1][0],none=v[0][0],held=v[3][0],larger=v[4][0];
-    
+
     add('N',name,'Each column is one zone. Compare distance by the number of zones from '+entry+'. Both rows in a zone are equally close.',[{type:'zone',title:'Site plan',ids,entry,side},table('Availability',kind[0].toUpperCase()+kind.slice(1)+'|Capacity|'+feature+'|Status',list)],
-      ask(6,'F','What is the capacity of the lower '+kind+' in the zone closest to '+entry+'?',min-2,v.map(x=>x[1]).filter((x,i,a)=>a.indexOf(x)===i),'Use the '+side.toLowerCase()+' end of the plan. The lower space is '+low+', which has capacity '+(min-2)+'.'),
-      q(6,'D','Which open '+kind+' with a '+feature.toLowerCase()+' is closest to '+entry+' and holds at least '+min+' people?',best,[none,low,larger],'The closest zone has no qualifying option. In the next zone, '+best+' is open, has the feature and holds '+min+'. '+held+' is held.'),
-      q(7,'D','The '+team.toLowerCase()+' now needs space for '+(min+3)+' people. The '+feature.toLowerCase()+' is still required. Which recommendation follows the same nearest-open rule?',larger+' because it is the closest open space that meets both needs.',[held+' because it meets capacity and is closer.',none+' because it has enough room and is at the entrance.',best+' because it previously met the minimum.'],'Raising the minimum rules out '+best+'. '+none+' has no '+feature.toLowerCase()+' and '+held+' is held. '+larger+' has room for '+(min+8)+', is open and is closer than '+keys[7]+'.'));
+      ask(6,'F','What is the capacity of the lower '+kind+' in the zone closest to '+entry+'?',min-2,v.map(x=>x[1]).filter((x,i,a)=>a.indexOf(x)===i)),
+      q(6,'D','Which open '+kind+' with a '+feature.toLowerCase()+' is closest to '+entry+' and holds at least '+min+' people?',best,[none,low,larger]),
+      q(7,'D','The '+team.toLowerCase()+' now needs space for '+(min+3)+' people. The '+feature.toLowerCase()+' is still required. Which recommendation follows the same nearest-open rule?',larger+' because it is the closest open space that meets both needs.',[held+' because it meets capacity and is closer.',none+' because it has enough room and is at the entrance.',best+' because it previously met the minimum.']));
   });
   [
     ['Packing stations','Staff','Boxes per hour','stations',8,5],
@@ -493,9 +486,9 @@ function buildBank() {
       plot('scatter',y+' by '+x.toLowerCase(),labels,s,x+' (count)'),
       table('Performance bands','Band|Hourly count|Action',[['Below','Less than '+(b+u*4),'Coach'],['Standard',(b+u*4)+'–'+(target-1),'Monitor'],['High',target+' or more','Record method']])
     ],
-      q(6,'T','What pattern appears in the '+pm.toLowerCase()+' shift starting at '+lo+' '+x.toLowerCase()+'?', 'Its output levels off at '+c[2]+'.',['Its output continues to rise.','Its output steadily drops.','Its output levels off at '+a[2]+'.'],'Follow the '+pm.toLowerCase()+' markers from '+lo+' through '+hi+'. They all have the same height, '+c[2]+'.'),
-      q(7,'T','Which summary correctly compares the two shifts as the count of '+x.toLowerCase()+' increases?','The '+am.toLowerCase()+' shift starts lower, takes the lead at '+labels[3]+' and stays in the high band.',[pm+' stays higher at every count.',am+' reaches the high band only at '+hi+'.','Both shifts level off in the standard band.'],'At '+lo+' the counts are '+a[2]+' for '+am.toLowerCase()+' and '+c[2]+' for '+pm.toLowerCase()+'. At '+labels[3]+' the '+am.toLowerCase()+' count reaches '+target+' and keeps increasing, while '+pm.toLowerCase()+' stays at '+c[2]+'.'),
-      q(7,'R','A manager wants to display every observation for these '+unit+' and compare each shift with the high cutoff. Which redesign best preserves both measures?', 'Keep both marker types, label the axes and draw a horizontal line at '+target+'.',['Average the shifts into a single line and label the final point.','Use a pie chart of totals for the two shifts.','Draw a vertical line at '+labels[3]+' and remove the output scale.'],'The cutoff is a value of '+y.toLowerCase()+', on the vertical axis. A horizontal line at '+target+' shows that boundary for both shifts without hiding any pairs.'));
+      q(6,'T','What pattern appears in the '+pm.toLowerCase()+' shift starting at '+lo+' '+x.toLowerCase()+'?', 'Its output levels off at '+c[2]+'.',['Its output continues to rise.','Its output steadily drops.','Its output levels off at '+a[2]+'.']),
+      q(7,'T','Which summary correctly compares the two shifts as the count of '+x.toLowerCase()+' increases?','The '+am.toLowerCase()+' shift starts lower, takes the lead at '+labels[3]+' and stays in the high band.',[pm+' stays higher at every count.',am+' reaches the high band only at '+hi+'.','Both shifts level off in the standard band.']),
+      q(7,'R','A manager wants to display every observation for these '+unit+' and compare each shift with the high cutoff. Which redesign best preserves both measures?', 'Keep both marker types, label the axes and draw a horizontal line at '+target+'.',['Average the shifts into a single line and label the final point.','Use a pie chart of totals for the two shifts.','Draw a vertical line at '+labels[3]+' and remove the output scale.']));
   });
   [
     ['Vendor review','Supplier','On time','Defects','Reef|Marsh|Stone|Oak|Pine|Gulf',95,3],
@@ -513,9 +506,9 @@ function buildBank() {
       table('Quarterly results',h+'|Q1 '+good+'|Q1 '+bad+'|Q2 '+good+'|Q2 '+bad+'|Q2 cases',ordered(suffix,n+2)),
       table('Quality policy','Measure|Pass|Preferred status',[[good,'At least '+g+'%','Pass both quarters'],[bad,'At most '+b+'%','Pass both quarters']])
     ],
-      ask(6,'F','Which '+h.toLowerCase()+' had the most Q2 cases among those passing both Q2 targets?',labels[3],ordered(labels,n),'The Q2 qualifiers are '+labels[0]+', '+labels[2]+' and '+labels[3]+'. Their case counts are '+[0,2,3].map(i=>vals[i][5]).join(', ')+'.'),
-      q(7,'T','Which '+h.toLowerCase()+' moved from failing exactly one target in Q1 to passing both in Q2?',labels[2],[labels[1],labels[3],labels[4]],labels[2]+' missed the first target in Q1 at '+(g-2)+'%. In Q2 it met both limits exactly, at '+g+'% and '+b+'%.'),
-      q(7,'D','Among those with preferred status, select the lowest Q2 '+problem+' rate. Which decision follows the whole policy?',labels[3]+' because both quarters qualify and its Q2 '+problem+' rate is '+(b-1)+'%.',[labels[5]+' because it handled the most cases.',labels[0]+' because it has a higher Q2 '+metric+' rate.',labels[2]+' because it meets both Q2 cutoffs.'],'Only '+labels[0]+' and '+labels[3]+' met both targets in both quarters. Compare their Q2 '+problem+' rates. '+(b-1)+'% is lower than '+b+'%.'));
+      ask(6,'F','Which '+h.toLowerCase()+' had the most Q2 cases among those passing both Q2 targets?',labels[3],ordered(labels,n)),
+      q(7,'T','Which '+h.toLowerCase()+' moved from failing exactly one target in Q1 to passing both in Q2?',labels[2],[labels[1],labels[3],labels[4]]),
+      q(7,'D','Among those with preferred status, select the lowest Q2 '+problem+' rate. Which decision follows the whole policy?',labels[3]+' because both quarters qualify and its Q2 '+problem+' rate is '+(b-1)+'%.',[labels[5]+' because it handled the most cases.',labels[0]+' because it has a higher Q2 '+metric+' rate.',labels[2]+' because it meets both Q2 cutoffs.']));
   });
   // Two shorter challenge sets. These and E supply the six trial positions.
   [
@@ -534,8 +527,8 @@ function buildBank() {
       table('Daily totals in '+unit,kind+'|Yesterday|Today',labels.map((l,j)=>[l,b[j],v[j]])),
       {type:'draft',title:'Drafts for today',labels,charts:orderedCharts}
     ],
-      ask(5,'F','Which category had the second-smallest count today?',labels[i],labels,'Sort today’s values from smallest to largest. '+3*u+' comes first, followed by '+5*u+' for '+labels[i]+'.'),
-      ask(6,'R','Which draft shows today’s counts in the same category order as the table?','Draft '+(letters.indexOf(correct)+1),['Draft 1','Draft 2','Draft 3','Draft 4'],'Read the Today column from top to bottom. Only draft '+(letters.indexOf(correct)+1)+' shows '+v.join(', ')+' in that order.'));
+      ask(5,'F','Which category had the second-smallest count today?',labels[i],labels),
+      ask(6,'R','Which draft shows today’s counts in the same category order as the table?','Draft '+(letters.indexOf(correct)+1),['Draft 1','Draft 2','Draft 3','Draft 4']));
   });
   [
     ['Project budget','Expense','Labor|Stock|Travel|Fees',6000,'dollars'],
@@ -552,120 +545,120 @@ function buildBank() {
       {type:'pie',title:'Current allocation',labels,v},
       table('Minimum requirements',kind+'|Minimum ('+unit+')|Priority',ordered(labels.map((s,z)=>[s,counts[z],['A','B','A','C'][z]]),n+1))
     ],
-      ask(6,'D','Which category is below its minimum?',labels[j],labels,labels[j]+' has 20% of '+total+', or '+(total/5)+'. Its minimum is '+counts[j]+'. The other categories meet or exceed their requirements.'),
-      q(7,'D','Without changing the total, which transfer will satisfy all minimums?',need+' from '+labels[l]+' to '+labels[j],[need+' from '+labels[i]+' to '+labels[j],2*need+' from '+labels[l]+' to '+labels[j],need+' from '+labels[j]+' to '+labels[k]],labels[l]+' has '+(total*0.4)+' and needs '+counts[l]+', leaving '+need+' available. That exactly covers the shortage in '+labels[j]+'. Both other categories are already at minimum.'));
+      ask(6,'D','Which category is below its minimum?',labels[j],labels),
+      q(7,'D','Without changing the total, which transfer will satisfy all minimums?',need+' from '+labels[l]+' to '+labels[j],[need+' from '+labels[i]+' to '+labels[j],2*need+' from '+labels[l]+' to '+labels[j],need+' from '+labels[j]+' to '+labels[k]]));
   });
   // Additional manually authored scenarios use different reasoning paths within the same slots.
-  const item=(level,skill,stem,options,why)=>{const [key,...rest]=row(options);return q(level,skill,stem,key,rest,why);};
+  const item=(level,skill,stem,options)=>{const [key,...rest]=row(options);return q(level,skill,stem,key,rest);};
   add('A','Visitor badges','Each color is valid in one area only. Return badges to the desk listed.',
     [table('Badge directory','Color|Area|Return desk|Valid until',[['Gold','Office',3,'4 PM'],['Red','Studio',1,'6 PM'],['Green','Gallery',4,'5 PM'],['Blue','Theater',2,'8 PM']])],
-    item(3,'F','Where should a visitor return a green badge?','Desk 4|Desk 3|Desk 1|Desk 2','The Green row gives 4 in the return desk column.'),
-    item(4,'F','Which areas have badge access that extends past 5 PM?','Studio and Theater|Gallery and Office|Gallery and Studio|Office and Theater','The studio closes at 6 PM and the theater at 8 PM. Gallery access ends exactly at 5 PM.'));
+    item(3,'F','Where should a visitor return a green badge?','Desk 4|Desk 3|Desk 1|Desk 2'),
+    item(4,'F','Which areas have badge access that extends past 5 PM?','Studio and Theater|Gallery and Office|Gallery and Studio|Office and Theater'));
   add('B','Shift handoff','The warehouse counts crates still waiting at each handoff.',
     [bars('Crates waiting',['6 AM','9 AM','Noon','3 PM'],[23,19,19,12])],
-    item(4,'T','Which statement describes the shift?','The count falls, stays level, then falls again.|Every count is lower than the count before it.|The count increases only in the afternoon.|The highest count occurs at noon.','Read the four bars in order. The two middle readings are both 19.'),
-    item(4,'D','A second crew can leave at the first handoff with fewer than 20 crates waiting. When can the crew leave?','9 AM|6 AM|Noon|3 PM','At 6 AM the count is 23. At 9 AM it falls below 20 for the first time.'));
+    item(4,'T','Which statement describes the shift?','The count falls, stays level, then falls again.|Every count is lower than the count before it.|The count increases only in the afternoon.|The highest count occurs at noon.'),
+    item(4,'D','A second crew can leave at the first handoff with fewer than 20 crates waiting. When can the crew leave?','9 AM|6 AM|Noon|3 PM'));
   add('D','Farmers market','The percentages describe sales at one booth. The owner wants to print a sign.',
     [{type:'pie',title:'Share of sales',labels:['Berries','Herbs','Beans','Melons'],v:[35,15,20,30]}],
-    item(4,'D','One shelf goes to each product making up at least a quarter of sales. Which products get a shelf?','Berries and Melons|Herbs and Beans|Berries and Beans|Melons and Herbs','A quarter is 25%. Only 35% and 30% meet this minimum.'),
-    item(5,'R','The sign must rank the products and make the five-point gap between the top two easy to see. What would help the most?','Use descending bars with a shared zero line and percentage labels.|List product names without amounts.|Show only the largest slice of the pie.|Draw a timeline of when sales were recorded.','Sorted bars start at the same point. Their ends and labels make 35% and 30% easy to compare.'));
+    item(4,'D','One shelf goes to each product making up at least a quarter of sales. Which products get a shelf?','Berries and Melons|Herbs and Beans|Berries and Beans|Melons and Herbs'),
+    item(5,'R','The sign must rank the products and make the five-point gap between the top two easy to see. What would help the most?','Use descending bars with a shared zero line and percentage labels.|List product names without amounts.|Show only the largest slice of the pie.|Draw a timeline of when sales were recorded.'));
   add('I','School photo day','Each group reports to the camera assigned to its room. Both photographers take a break after the last listed group.',
     [table('Session sheet','Group|Room|Start|Students|Prints',[['Band',14,'8:10',32,64],['Robotics',16,'8:10',15,30],['Art',16,'8:30',18,36],['Choir',14,'8:40',25,50],['Drama',16,'8:50',20,40],['Dance',14,'9:10',19,38]]),
      table('Camera assignments','Room|Photographer|Camera',[[14,'Alex','T2'],[16,'Jules','S4']])],
-    item(4,'F','How many prints are ordered for Choir?','50|25|64|40','The Choir row shows 25 under Students and 50 under Prints.'),
-    item(5,'F','Which group is at camera S4 at the 8:30 start time?','Art|Band|Drama|Choir','S4 is in room 16. The 8:30 session in that room is Art.'),
-    item(5,'T','Which statement describes the student counts in session order for each room?','Room 14 falls each time and room 16 rises each time.|Both rooms rise.|Room 16 falls each time and room 14 rises each time.|Room 14 rises, then falls.','Room 14 changes from 32 to 25 to 19. Room 16 goes from 15 to 18 to 20.'));
+    item(4,'F','How many prints are ordered for Choir?','50|25|64|40'),
+    item(5,'F','Which group is at camera S4 at the 8:30 start time?','Art|Band|Drama|Choir'),
+    item(5,'T','Which statement describes the student counts in session order for each room?','Room 14 falls each time and room 16 rises each time.|Both rooms rise.|Room 16 falls each time and room 14 rises each time.|Room 14 rises, then falls.'));
   add('J','Trail shuttle','Buses leave the visitor center at the times shown. Groups must ride together. Each column shows seats still open.',
     [table('Seats by destination','Departure|Pond|Ridge|Falls|Grove',[['8:00',7,12,9,3],['8:30',8,10,7,4],['9:00',9,8,6,8],['9:30',10,6,5,7],['10:00',12,5,3,6]])],
-    item(5,'D','A group of eight is ready at 8:20 for Grove. Which is its first possible bus?','9:00|8:00|8:30|9:30','The group missed 8:00. The 8:30 bus has four open seats to Grove. The 9:00 has eight.'),
-    item(5,'T','Which destination gains open seats at every later departure?','Pond|Ridge|Falls|Grove','Only Pond increases at all four changes, from 7 to 8 to 9 to 10 to 12.'),
-    item(6,'D','Two groups of seven must leave together, one for Ridge and the other for Grove. Why is 9:00 their only option?','Both destinations have eight seats then. Grove has too few earlier and Ridge has too few later.|Every 9:00 destination has at least seven seats.|Grove is full on every later trip.|Ridge has the most open seats at 9:00.','Use the two columns together. The 8:00 and 8:30 trips fail at Grove. The 9:30 and 10:00 trips fail at Ridge.'));
+    item(5,'D','A group of eight is ready at 8:20 for Grove. Which is its first possible bus?','9:00|8:00|8:30|9:30'),
+    item(5,'T','Which destination gains open seats at every later departure?','Pond|Ridge|Falls|Grove'),
+    item(6,'D','Two groups of seven must leave together, one for Ridge and the other for Grove. Why is 9:00 their only option?','Both destinations have eight seats then. Grove has too few earlier and Ridge has too few later.|Every 9:00 destination has at least seven seats.|Grove is full on every later trip.|Ridge has the most open seats at 9:00.'));
   add('J','Exhibit lighting','Technicians measure the brightness of each display in lux. The permitted range includes both endpoints.',
     [table('Light readings in lux','Display|Range|9 AM|Noon|3 PM',[['Ink','30–50',40,48,52],['Bronze','60–90',68,74,69],['Fabric','30–50',46,40,37],['Paper','20–40',25,32,40],['Wood','50–75',80,72,69]])],
-    item(5,'D','Which display needs adjustment at 3 PM?','Ink|Paper|Bronze|Fabric','Ink reaches 52 lux, above its upper limit of 50. Paper is exactly at its limit.'),
-    item(5,'T','Which display rises from morning to noon and then falls by 3 PM?','Bronze|Ink|Fabric|Wood','Bronze goes from 68 to 74 to 69. The other listed displays move in one direction.'),
-    item(6,'D','A report must name only displays that stayed in range at every reading. Which list is complete?','Bronze, Fabric and Paper|Bronze and Fabric only|Ink, Paper and Wood|Fabric, Paper and Wood','Exclude Wood for its 80 at 9 AM and Ink for its 52 at 3 PM. All readings for the other three fall inside their own ranges.'));
+    item(5,'D','Which display needs adjustment at 3 PM?','Ink|Paper|Bronze|Fabric'),
+    item(5,'T','Which display rises from morning to noon and then falls by 3 PM?','Bronze|Ink|Fabric|Wood'),
+    item(6,'D','A report must name only displays that stayed in range at every reading. Which list is complete?','Bronze, Fabric and Paper|Bronze and Fabric only|Ink, Paper and Wood|Fabric, Paper and Wood'));
   add('K','Bike rental station','The shop shows available bicycles at fixed check times. A reservation can use only a single type of bike.',
     [lines('Available bikes',['8 AM','10 AM','Noon','2 PM','4 PM'],['City',[12,10,6,9,14]],['Trail',[6,8,9,7,6]],['Electric',[5,4,3,5,7]])].map(f=>table('Available bikes','Time|City|Trail|Electric|Helmets',f.labels.map((l,i)=>[l,...f.series.map(s=>s[1][i]),[17,19,14,17,22][i]]))),
-    item(5,'F','At the check with the fewest helmets, how many Trail bikes were available?','9|6|3|14','The helmet minimum is 14 at noon. That row lists nine Trail bikes.'),
-    item(5,'D','Seven riders want one electric bike each. Which check shows enough for the group?','4 PM|Noon|2 PM|8 AM','Electric counts are 5, 4, 3, 5 and 7. Only the final count reaches seven.'),
-    item(6,'T','Which two bike types both reach their lowest count at noon and rise at both later checks?','City and Electric|Trail and Electric|City and Trail|All three types','City goes from 6 to 9 to 14 after the noon low. Electric goes from 3 to 5 to 7. Trail peaks at noon.'));
+    item(5,'F','At the check with the fewest helmets, how many Trail bikes were available?','9|6|3|14'),
+    item(5,'D','Seven riders want one electric bike each. Which check shows enough for the group?','4 PM|Noon|2 PM|8 AM'),
+    item(6,'T','Which two bike types both reach their lowest count at noon and rise at both later checks?','City and Electric|Trail and Electric|City and Trail|All three types'));
   add('K','Outreach calls','Staff compare successful contacts with messages left. Each count is for one day.',
     [lines('Daily outcomes',pages,['Reached',[21,27,29,23,18]],['Messages',[26,22,18,20,25]]),table('Follow-up rules','Condition|Action',[['Messages above 24','Schedule calls'],['Reached below 20','Add staff']])],
-    item(5,'F','On the day with the most contacts reached, how many messages were left?','18|29|20|22','The blue line peaks Wednesday at 29. Read the other marker on Wednesday for 18.'),
-    item(5,'D','Which day triggers both follow-up rules?','Fri|Mon|Wed|Thu','Friday has 25 messages and only 18 contacts reached. Monday triggers just the message rule.'),
-    item(6,'T','How do the series change on either side of Wednesday?','Contacts rise while messages fall, then both reverse direction.|Both series decline until Wednesday and rise afterward.|Messages stay below contacts all week.|Both counts peak Wednesday.','Reached goes 21, 27, 29, 23, 18. Messages goes 26, 22, 18, 20, 25. Each reverses direction after Wednesday.'));
+    item(5,'F','On the day with the most contacts reached, how many messages were left?','18|29|20|22'),
+    item(5,'D','Which day triggers both follow-up rules?','Fri|Mon|Wed|Thu'),
+    item(6,'T','How do the series change on either side of Wednesday?','Contacts rise while messages fall, then both reverse direction.|Both series decline until Wednesday and rise afterward.|Messages stay below contacts all week.|Both counts peak Wednesday.'));
   add('M','Recycling center','The scale records incoming material and the amount that cannot be used. The percent line uses the scale on the right.',
     [plot('combo','Daily sorting',pages,[['Incoming (tons)',[40,60,70,80,50]],['Unusable (%)',[8,6,4,6,4]]]),table('Load tickets','Source|Mon|Tue|Wed|Thu|Fri',[['Retail',5,6,7,8,5],['Schools',4,6,5,4,2],['Offices',2,1,3,2,3]])],
-    item(5,'F','How many school load tickets were recorded Thursday?','4|8|2|6','The Schools row and Thu column meet at four tickets.'),
-    item(6,'T','Which two days share the lowest unusable percentage even though their incoming weights differ?','Wed and Fri|Tue and Thu|Mon and Fri|Wed and Thu','Wednesday and Friday are both at 4%. They have 70 and 50 incoming tons.'),
-    item(6,'R','Which set of values should appear in a bar chart for office tickets alone, Monday to Friday?','2, 1, 3, 2, 3|5, 6, 7, 8, 5|4, 6, 5, 4, 2|2, 1, 3, 3, 2','Use the Offices row, reading from left to right. The last two bars must be 2 and 3.'));
+    item(5,'F','How many school load tickets were recorded Thursday?','4|8|2|6'),
+    item(6,'T','Which two days share the lowest unusable percentage even though their incoming weights differ?','Wed and Fri|Tue and Thu|Mon and Fri|Wed and Thu'),
+    item(6,'R','Which set of values should appear in a bar chart for office tickets alone, Monday to Friday?','2, 1, 3, 2, 3|5, 6, 7, 8, 5|4, 6, 5, 4, 2|2, 1, 3, 3, 2'));
   add('M','Box office','The ticket office tracks four performances in two halls. A hold is a ticket reserved for a guest.',
     [table('Afternoon totals','Hall|Show|Sold|Held|Open|Capacity',[['A','Matinee',70,5,25,100],['A','Evening',75,10,15,100],['B','Matinee',110,20,20,150],['B','Evening',120,5,25,150]]),
     table('Evening sales checkpoints','Hall|2 PM|3 PM|4 PM|5 PM',[['A',50,65,70,75],['B',80,85,100,120]])],
-    item(5,'F','How many tickets are held for the matinee in Hall B?','20|110|5|25','Find Hall B, then Matinee, then Held. The entry is 20.'),
-    item(6,'T','What happens to the gap between evening tickets sold in the two halls at the four checkpoints?','It narrows once, then widens twice.|It increases at every check.|It stays constant.|It narrows throughout the afternoon.','Subtract Hall A from Hall B at each checkpoint. The gaps are 30, 20, 30 and 45.'),
-    item(6,'R','A stacked bar for the Hall A evening show uses Sold, Held and Open in that order. Which segments represent it?','75, 10, 15|70, 5, 25|75, 15, 10|120, 5, 25','The Hall A evening row gives 75 sold, 10 held and 15 open. The segments total 100.'));
+    item(5,'F','How many tickets are held for the matinee in Hall B?','20|110|5|25'),
+    item(6,'T','What happens to the gap between evening tickets sold in the two halls at the four checkpoints?','It narrows once, then widens twice.|It increases at every check.|It stays constant.|It narrows throughout the afternoon.'),
+    item(6,'R','A stacked bar for the Hall A evening show uses Sold, Held and Open in that order. Which segments represent it?','75, 10, 15|70, 5, 25|75, 15, 10|120, 5, 25'));
   add('N','Bookmobile route','A run visits the stops in the posted order. A dash means the run skips that stop. Times are in the morning.',
     [table('Arrival times','Run|Depot|Elm|Hill|Park|Lake',[['A','8:00','8:12','8:23','—','8:54'],['B','8:15','—','8:39','8:55','9:10'],['C','8:30','8:46','—','9:08','9:22'],['D','9:00','9:16','9:30','9:45','10:00']]),
     table('Load limits','Run|Boxes|Coolers|Lift',[['A',9,2,'Yes'],['B',8,1,'No'],['C',6,3,'Yes'],['D',10,4,'Yes']])],
-    item(6,'F','How many boxes can the first run that visits Park carry?','8|9|6|10','Run A skips Park. Run B arrives there at 8:55, and the load table lists eight boxes.'),
-    item(6,'D','A delivery must stop at both Elm and Hill with room for three coolers. Which run qualifies?','Run D|Run C|Run A|Run B','A takes only two coolers. B skips Elm and C skips Hill. D serves both stops and holds four coolers.'),
-    item(7,'D','A six-box delivery needs a lift and must reach Park before 9:15. Which choice is supported by both tables?','C arrives at 9:08 with a lift and exactly enough space.|B arrives first and holds eight boxes.|A has a lift and leaves earliest.|D has the highest limit and a lift.','A skips Park, B lacks a lift and D is too late. The six-box limit on C is sufficient.'));
+    item(6,'F','How many boxes can the first run that visits Park carry?','8|9|6|10'),
+    item(6,'D','A delivery must stop at both Elm and Hill with room for three coolers. Which run qualifies?','Run D|Run C|Run A|Run B'),
+    item(7,'D','A six-box delivery needs a lift and must reach Park before 9:15. Which choice is supported by both tables?','C arrives at 9:08 with a lift and exactly enough space.|B arrives first and holds eight boxes.|A has a lift and leaves earliest.|D has the highest limit and a lift.'));
   add('N','Banner finishing','The job code determines the finishing line. Use the same code in the equipment chart. The listed maximums include their endpoints.',
     [table('Order board','Job|Code|Width (in.)|Pieces|Due',[['Harbor','G2',42,36,'Tue'],['Garden','V1',50,20,'Tue'],['Fair','G3',60,30,'Wed'],['Expo','V2',48,40,'Wed'],['Sports','G1',36,15,'Thu']]),
      table('Normal assignments','Code|Line|Width limit|Daily limit',[['G1','Red',40,30],['G2','Blue',48,35],['G3','Teal',64,40],['V1','Gold',52,30],['V2','Gray',54,40]])],
-    item(6,'F','Which line normally handles the widest order due Wednesday?','Teal|Gold|Gray|Blue','Fair is the wider Wednesday job at 60 inches. Its G3 code leads to Teal.'),
-    item(6,'D','Which order exceeds its assigned line’s daily piece limit?','Harbor|Expo|Fair|Garden','Harbor needs 36 pieces. The G2 limit is 35. Expo equals its limit of 40.'),
-    item(7,'D','A supervisor can use any line for a reprint of 32 Garden banners in one day, with no other work scheduled. Which proposed switch meets both limits?','Gray can handle 50 inches and 32 pieces.|Blue allows 35 pieces, so width is acceptable.|Gold is the normal line, so it can print all 32.|Red handles 50 inches if the job is smaller than 40 pieces.','The Garden width is 50 inches. Gray allows 54 inches and 40 pieces. Blue is too narrow, and Gold has a limit of 30 pieces. Red fails both limits.'));
+    item(6,'F','Which line normally handles the widest order due Wednesday?','Teal|Gold|Gray|Blue'),
+    item(6,'D','Which order exceeds its assigned line’s daily piece limit?','Harbor|Expo|Fair|Garden'),
+    item(7,'D','A supervisor can use any line for a reprint of 32 Garden banners in one day, with no other work scheduled. Which proposed switch meets both limits?','Gray can handle 50 inches and 32 pieces.|Blue allows 35 pieces, so width is acceptable.|Gold is the normal line, so it can print all 32.|Red handles 50 inches if the job is smaller than 40 pieces.'));
   add('O','Seasonal sales','Quarterly totals combine online and in-store purchases. The table shows how many purchases came from returning customers.',
     [plot('stack','Sales in units',['Q1','Q2','Q3','Q4'],[['Online',[20,30,40,50]],['In store',[60,50,40,30]]]),
      table('Returning customers','Channel|Q1|Q2|Q3|Q4',[['Online',5,10,15,20],['In store',30,25,20,15]])],
-    item(6,'T','What pattern appears in the total units sold?','The total stays at 80 each quarter.|The total rises by 10 each quarter.|The total falls by 10 each quarter.|The total is highest in Q3.','Each stack adds to 80. The gain in one channel offsets the loss in the other.'),
-    item(7,'T','When did online first equal or exceed in-store sales for all units and for returning-customer units, respectively?','Q3 and Q4|Q2 and Q3|Q3 and Q3|Q4 and Q3','Total units tie at 40 in Q3. Returning units are still 15 versus 20 then. Online leads in Q4 with 20 versus 15.'),
-    item(7,'R','A manager must display each quarter’s total and the contribution of each channel, with a matching display for returning purchases. Which design works best?','Two stacked bar charts with the same quarter order, color key and scale|One pie chart for the entire year|A single line for combined sales with no channel labels|A scatter plot of returning units with no quarters','Stacked bars preserve each total and its components. Consistent scales and legends let the manager compare both populations directly.'));
+    item(6,'T','What pattern appears in the total units sold?','The total stays at 80 each quarter.|The total rises by 10 each quarter.|The total falls by 10 each quarter.|The total is highest in Q3.'),
+    item(7,'T','When did online first equal or exceed in-store sales for all units and for returning-customer units, respectively?','Q3 and Q4|Q2 and Q3|Q3 and Q3|Q4 and Q3'),
+    item(7,'R','A manager must display each quarter’s total and the contribution of each channel, with a matching display for returning purchases. Which design works best?','Two stacked bar charts with the same quarter order, color key and scale|One pie chart for the entire year|A single line for combined sales with no channel labels|A scatter plot of returning units with no quarters'));
   add('O','Print lab trials','Two presses were tested with the same paper at five settings. The table gives the number of sheets rejected in each 100-sheet sample.',
     [lines('Output in sheets per minute',stages.slice(0,5),['Press A',[24,32,40,48,56]],['Press B',[28,37,44,46,47]]),
      table('Rejected sheets','Press|1|2|3|4|5',[['A',1,1,2,4,7],['B',1,1,2,2,3]])],
-    item(6,'T','At which setting does Press A first become faster than Press B?','4|2|3|5','At 3, A is still slower at 40 versus 44. At 4, A reaches 48 and B reaches 46.'),
-    item(7,'T','How do the presses compare from setting 3 through setting 5?','A gains more speed and adds more rejects than B.|B gains more speed and adds fewer rejects than A.|A gains speed with no increase in rejects.|Both presses gain the same speed.','A gains 16 sheets per minute and five rejects. B gains three sheets per minute and one reject.'),
-    item(7,'R','Staff need to see the speed and reject count for each press at each setting without confusing their units. Which design is most effective?','Two aligned charts with the same settings and press key, each with its own labeled vertical scale|A single stacked bar adding speed and rejects|Two pie charts showing each press’s share of total speed|One line averaging both presses for each setting','Separate scales preserve the units. Aligned settings and press labels make each pair of readings easy to match.'));
+    item(6,'T','At which setting does Press A first become faster than Press B?','4|2|3|5'),
+    item(7,'T','How do the presses compare from setting 3 through setting 5?','A gains more speed and adds more rejects than B.|B gains more speed and adds fewer rejects than A.|A gains speed with no increase in rejects.|Both presses gain the same speed.'),
+    item(7,'R','Staff need to see the speed and reject count for each press at each setting without confusing their units. Which design is most effective?','Two aligned charts with the same settings and press key, each with its own labeled vertical scale|A single stacked bar adding speed and rejects|Two pie charts showing each press’s share of total speed|One line averaging both presses for each setting'));
   add('P','Workshop enrollment','Each row shows a class that runs on three dates. Waitlisted applicants are in addition to enrolled students.',
     [table('Enrollment snapshot','Class|Week 1|Week 2|Week 3|Waitlist W3',[['Photo',12,15,18,2],['Drawing',18,17,16,0],['Design',14,17,20,6],['Video',10,14,18,4],['Ceramics',16,16,16,1]]),
      table('Room limits','Class|Current seats|Larger room|Available',[['Photo',18,22,'Yes'],['Drawing',20,24,'Yes'],['Design',20,25,'Yes'],['Video',18,24,'No'],['Ceramics',16,20,'No']])],
-    item(6,'F','Which class with 18 enrolled in Week 3 has the larger waitlist?','Video|Photo|Design|Ceramics','Photo and Video each have 18 enrolled, with waitlists of two and four respectively.'),
-    item(7,'T','Which classes added the same number of students as each other in each of the two intervals?','Photo and Design|Design and Video|Photo and Video|Drawing and Ceramics','Photo rises by three twice, and Design does the same. Video gains four each time.'),
-    item(7,'D','Move a class only if it has a waitlist and the available larger room can seat everyone in Week 3, including that list. Which move works?','Photo needs 20 seats and can move to 22.|Design needs 26 seats and can move to 25.|Video needs 22 seats and has a 24-seat room listed.|Ceramics needs 17 seats and has a 20-seat room listed.','Photo has an available room for all 20. Design is one seat short. The larger rooms for Video and Ceramics are unavailable.'));
+    item(6,'F','Which class with 18 enrolled in Week 3 has the larger waitlist?','Video|Photo|Design|Ceramics'),
+    item(7,'T','Which classes added the same number of students as each other in each of the two intervals?','Photo and Design|Design and Video|Photo and Video|Drawing and Ceramics'),
+    item(7,'D','Move a class only if it has a waitlist and the available larger room can seat everyone in Week 3, including that list. Which move works?','Photo needs 20 seats and can move to 22.|Design needs 26 seats and can move to 25.|Video needs 22 seats and has a 24-seat room listed.|Ceramics needs 17 seats and has a 20-seat room listed.'));
   add('P','Courier transfer','Each order must leave the sorting hub at least 10 minutes after arriving. Travel time starts at departure. All times are PM.',
     [table('Incoming orders','Order|Arrives|Destination|Boxes|Due',[['T1','1:10','East',5,'2:10'],['T2','1:20','West',6,'2:20'],['T3','1:40','East',8,'2:50'],['T4','1:50','West',5,'3:00']]),
      table('Outgoing runs','Run|Leaves|To|Box limit|Trip (min)',[['R1','1:15','East',6,15],['R2','1:30','East',8,20],['R3','1:35','West',6,30],['R4','1:55','East',7,25],['R5','2:00','West',5,40],['R6','2:15','East',9,30]])],
-    item(6,'F','What is the box limit of the first West run after order T4 arrives?','5|6|7|9','T4 arrives at 1:50. R5 departs for West at 2:00 and has a five-box limit.'),
-    item(7,'T','When the runs for each destination are put in departure order, which statement holds for both routes?','Later departures always have longer trip times.|Later departures always accept more boxes.|The final run has the smallest box limit.|The trip times are constant.','East trip times rise from 15 to 20 to 25 to 30 minutes. West times rise from 30 to 40 minutes.'),
-    item(7,'D','Which plan delivers T3 on time and follows both the handling and capacity rules?','R6 leaves at 2:15 and arrives at 2:45 with room for nine boxes.|R4 leaves at 1:55 and arrives at 2:20 with room for seven boxes.|R2 has exactly eight spaces and departs at 1:30.|R5 leaves at 2:00 and arrives at 2:40.','T3 needs eight boxes going East after the 1:50 handling cutoff. R4 has only seven spaces. R6 fits and arrives five minutes before 2:50.'));
+    item(6,'F','What is the box limit of the first West run after order T4 arrives?','5|6|7|9'),
+    item(7,'T','When the runs for each destination are put in departure order, which statement holds for both routes?','Later departures always have longer trip times.|Later departures always accept more boxes.|The final run has the smallest box limit.|The trip times are constant.'),
+    item(7,'D','Which plan delivers T3 on time and follows both the handling and capacity rules?','R6 leaves at 2:15 and arrives at 2:45 with room for nine boxes.|R4 leaves at 1:55 and arrives at 2:20 with room for seven boxes.|R2 has exactly eight spaces and departs at 1:30.|R5 leaves at 2:00 and arrives at 2:40.'));
 
   add('Stable','Soccer clinic','The coach tracks each session separately.',
     [table('Goalkeeping practice','Date|Shots faced|Saves|Minutes',[['Jan 9',14,11,40],['Jan 16',17,13,45],['Jan 23',10,8,32],['Jan 30',16,12,38]])],
-    item(3,'F','How many saves did the goalkeeper make on January 16?','13|17|11|12','Find the Jan 16 row, then read Saves. Seventeen is the number of shots faced.'));
+    item(3,'F','How many saves did the goalkeeper make on January 16?','13|17|11|12'));
   add('E','Festival stock','The supply coordinator compares available materials with the forecast for a weekend event.',
     [plot('paired','Kits by activity',['Badges','Kites','Masks','Flags'],[['On hand',[60,45,75,30]],['Forecast',[55,65,70,45]]])],
-    item(4,'F','How many kite kits does the coordinator expect to need?','65|45|55|70','Use the forecast bar in the Kites pair. It shows 65. The other bar shows current stock.'),
-    item(5,'D','Only one activity can receive an extra shipment. Which activity has the largest shortage?','Kites|Masks|Flags|Badges','Kites need 20 more kits. Flags need 15. The other two have enough stock.'));
+    item(4,'F','How many kite kits does the coordinator expect to need?','65|45|55|70'),
+    item(5,'D','Only one activity can receive an extra shipment. Which activity has the largest shortage?','Kites|Masks|Flags|Badges'));
   add('K','Transit planning','The planning office counts riders who boarded at two stops in each period. A temporary booth is staffed only if a stop reaches 100 riders in a period.',
     [plot('paired','Boardings by time',['7 AM','9 AM','Noon','3 PM','5 PM'],[['Campus',[120,85,50,95,115]],['Market',[75,80,100,90,105]]])],
-    item(5,'F','At which time is the gap between stops greatest?','Noon|9 AM|7 AM|5 PM','At noon the difference is 50. The gap at 7 AM is 45, and every other gap is 10 or less.'),
-    item(5,'D','When are booths needed at both stops?','5 PM|7 AM|Noon|3 PM','Both 115 and 105 are at least 100. At noon only Market reaches 100.'),
-    item(6,'T','Which claim is contradicted by the chart?','Campus has more riders than Market in every period.|Campus drops to a low at noon, then rises.|Market falls between noon and 3 PM.|Both stops rise after 3 PM.','At noon, Market has 100 riders and Campus has 50. That single period rules out the claim that Campus always leads.'));
+    item(5,'F','At which time is the gap between stops greatest?','Noon|9 AM|7 AM|5 PM'),
+    item(5,'D','When are booths needed at both stops?','5 PM|7 AM|Noon|3 PM'),
+    item(6,'T','Which claim is contradicted by the chart?','Campus has more riders than Market in every period.|Campus drops to a low at noon, then rises.|Market falls between noon and 3 PM.|Both stops rise after 3 PM.'));
   add('O','Community survey','A library measures the percentage of residents using its digital services. Each year has an independent sample.',
     [lines('Digital service use (%)',['2021','2022','2023','2024','2025'],['Bay',[18,24,29,27,35]],['Hill',[26,28,26,30,32]]),
     table('Responses received','Area|2021|2022|2023|2024|2025',[['Bay',200,300,300,400,500],['Hill',500,500,500,500,500]])],
-    item(6,'T','In which years was the Bay percentage higher than the Hill percentage?','2023 and 2025|2021 and 2022|2022 and 2024|2024 and 2025','In 2023 the rates were 29% and 26%. In 2025 they were 35% and 32%. Bay was lower in the other years.'),
-    item(7,'T','Which conclusion correctly compares percentages and counts in 2023?','Bay had the higher rate but fewer users in the sample.|Bay had both the higher rate and the larger user count.|Both areas had equal rates and counts.|Hill had the higher rate and fewer users.','Bay had 29% of 300, or 87 users. Hill had 26% of 500, or 130. The larger sample changes the comparison.'),
-    item(7,'R','The director wants to display changes in participation rates without confusing them with sample sizes. Which design best fits?','Plot both rate lines on one percent scale by year and keep sample sizes in a separate table.|Stack each area’s percentage on the other to show one total.|Combine all years into one pie chart.|Plot only the number of responses and label it participation.','The percentages have different denominators. A common percent scale supports comparisons while the separate table explains sample size.'));
+    item(6,'T','In which years was the Bay percentage higher than the Hill percentage?','2023 and 2025|2021 and 2022|2022 and 2024|2024 and 2025'),
+    item(7,'T','Which conclusion correctly compares percentages and counts in 2023?','Bay had the higher rate but fewer users in the sample.|Bay had both the higher rate and the larger user count.|Both areas had equal rates and counts.|Hill had the higher rate and fewer users.'),
+    item(7,'R','The director wants to display changes in participation rates without confusing them with sample sizes. Which design best fits?','Plot both rate lines on one percent scale by year and keep sample sizes in a separate table.|Stack each area’s percentage on the other to show one total.|Combine all years into one pie chart.|Plot only the number of responses and label it participation.'));
   add('P','Arts fair rentals','The plan shows one rental per symbol. The daily rate covers one unit. The two stages are separate. Both need to stay within the same combined budget.',
     [{type:'fair',title:'Equipment plan by stage'},table('Daily rental rates','Item|Code|Standard|Economy|In stock (economy)',[['Spotlight','L','$30','$22',6],['Speaker','S','$45','$38',3],['Monitor','M','$60','$50',4],['Screen','P','$80','$65',1]])],
-    item(6,'F','What is the standard daily cost of all spotlights shown for both stages?','$150|$120|$90|$110','Stage A has three L symbols and Stage B has two. Five lights at $30 cost $150.'),
-    item(7,'T','Which item costs more at Stage B than at Stage A at standard rates, but costs the same at both stages per unit?','Monitor|Spotlight|Speaker|Screen','Stage B has two monitors and Stage A has one. The unit price is $60 at both stages, so the monitor totals are $120 and $60.'),
-    item(7,'D','Replace every unit of just one item with its economy model. Which change saves at least $35 per day and stays within stock?','Switch all spotlights.|Switch all speakers.|Switch all monitors.|Switch both screens.','Five lights save $8 each, or $40, and six are available. The four speakers exceed stock, the three monitors save $30, and only one economy screen is available.'));
+    item(6,'F','What is the standard daily cost of all spotlights shown for both stages?','$150|$120|$90|$110'),
+    item(7,'T','Which item costs more at Stage B than at Stage A at standard rates, but costs the same at both stages per unit?','Monitor|Spotlight|Speaker|Screen'),
+    item(7,'D','Replace every unit of just one item with its economy model. Which change saves at least $35 per day and stays within stock?','Switch all spotlights.|Switch all speakers.|Switch all monitors.|Switch both screens.'));
   return bank;
 }
 function poolOrder() { return ['S','S','S','A','B','C','D','E','I','J','K','X','Y','M','N','O','P']; }
@@ -856,21 +849,16 @@ function fair(){
 const paths={
  play:'<path d="M6 4L20 12 6 20Z" fill="currentColor" stroke-width="1.5"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- book:'<path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5Q18 3 12 6v14"/>',
  quiz:'<rect x="4" y="4" width="16" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="currentColor"/><path d="M8 11l1 1 2-2m3 1h2M8 16l1 1 2-2m3 1h2"/>',
  signal:'<path d="M4 20v-4m5 4v-8m5 8V8m5 12V4" stroke-width="3"/>',
  sync:'<path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/>',
  screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>',
  account:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/>',
  close:'<path d="M6 6l12 12M6 18L18 6"/>',
- flag:'<path d="M6 21V4q3-2 6 0t7 0v10q-4 2-7 0t-6 0"/>',
- marked:'<path d="M6 21V4q3-2 6 0t7 0v10q-4 2-7 0t-6 0" fill="currentColor"/>',
  zoom:'<circle cx="10" cy="10" r="7"/><path d="M10 7v6m-3-3h6m2 5 6 6"/>',
- grid:'<path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/>',
  cross:'<path d="M4 12h16M17 8l-2-4H9L7 8m-1 8-2 5m14-5 2 5"/>',
  print:'<path d="M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6Z"/>',
  check:'<path d="M5 12l5 5 9-10"/>',
- info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/>',
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
  history:'<path d="M3 5v6h6M3 11a9 9 0 1 1 2 7m7-11v6l3 1"/>'
 };
@@ -880,125 +868,130 @@ const app=document.getElementById('app'),modal=document.getElementById('modal');
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const btn=(action,label,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-do="'+action+'" '+attrs+'>'+label+'</button>';
 const abc='ABCD',LENGTH=55*60*1000,bank=buildBank(),skills={F:'Find information',T:'Compare trends',D:'Make decisions',R:'Choose graphics'};
-const tips={F:'Match the units and row label first. If a code links two tables, follow that code to the second table.',T:'Trace one series at a time. Check the direction and size of each change before comparing series.',D:'Turn the requirements into a checklist. Cross out any option that fails one condition, then compare the remaining options.',R:'Identify the purpose first. Use a line for change over time, bars for comparing amounts, and a scatter plot for paired measures.'};
 const foot='<footer>Independent practice by CurioForge. ACT and WorkKeys are trademarks of ACT Education Corp. This resource is not endorsed by ACT.</footer>';
 const freshStore=()=>({history:[],live:null,recent:[]});
-let db=freshStore(),key='cf.gl.1',canSave=true,account='',userKey='',view='home',result=null,showClock=true,reviewList=[],reviewAt=0,zoom=1,filter='all',sample=0,warmAnswer=-1;
+let db=freshStore(),key='cf.gl.1',canSave=true,account='',userKey='',view='home',result=null,showClock=true,zoom=1;
 const clock=ms=>{let t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
 const date=d=>new Date(d).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
-const mode=a=>a.timed?'Timed':'Untimed';
+const mode=a=>a.timed?'Timed':'Prior practice';
+// Only a live, timed test can be resumed. Retain earlier scores without reopening questions.
+function readState(raw){
+ const state=JSON.parse(raw);
+ if(!state||!Array.isArray(state.history)||!Array.isArray(state.recent))return freshStore();
+ if(state.live?.timed===false){
+   state.unfinishedPractice=state.live;
+   state.live=null;
+ }
+ state.history=state.history.map(a=>a.stats?a:scoreRecord(a));
+ return state;
+}
 function loadDB(){
-  try{const cache=localStorage.getItem(key);if(cache){const data=JSON.parse(cache);if(data&&Array.isArray(data.history)&&Array.isArray(data.recent))db=data;}
-    localStorage.setItem(key,JSON.stringify(db));canSave=true;} catch(err){canSave=false;}
+ try{
+   const cache=localStorage.getItem(key);
+   if(cache)db=readState(cache);
+   localStorage.setItem(key,JSON.stringify(db));canSave=true;
+ }catch(err){canSave=false;}
 }
 function save(){
   try{localStorage.setItem(key,JSON.stringify(db));canSave=true;}
   catch(err){canSave=false;document.querySelectorAll('.saveMessage').forEach(n=>n.textContent='Storage unavailable. Keep this tab open.');}
 }
 const notify=t=>{document.getElementById('announce').textContent=t;};
-const expiration=()=>db.live&&db.live.timed&&Date.now()>=db.live.start+LENGTH;
+const expiration=()=>db.live&&Date.now()>=db.live.start+LENGTH;
 function closeModal(){if(modal.open)modal.close();}
 function dialog(title,content,classes=''){
   closeModal();modal.className=classes;modal.innerHTML='<div class="row dlgtitle"><h2 id="modalTitle">'+title+'</h2>'+btn('close',icon('close'),'close','aria-label="Close dialog"')+'</div><div class="dlgbody">'+content+'</div>';modal.showModal();modal.scrollTop=0;
 }
 function mount(name,html,top=true){
-  closeModal();view=name;app.innerHTML=html;
+  closeModal();modal.replaceChildren();notify('');view=name;app.innerHTML=html;
   if(top){window.scrollTo(0,0);let h=app.querySelector('[data-focus],h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
   tick();
 }
 function nav(active='practice'){
-  return '<header class="topbar"><div class="row shell"><div class="left">'+btn('home',logo,'brand','aria-label="CurioForge practice home"')+'<nav class="tabs" aria-label="Main">'+[['practice','Practice'],['history','History'],['guide','Score guide']].map(([id,t])=>btn(id,t,id===active?'active':'',id===active?'aria-current="page"':'')).join('')+'</nav></div><div class="left mode">'+icon(SCHOOL?'account':'screen')+'<span>'+esc(SCHOOL?account:'This device')+'</span></div></div></header>';
-}
-const warmups=[
-  ['Print orders by department',['Design','Sales','Service','Events'],[36,24,42,28],'A print shop gives priority to departments with more than 30 orders. Which qualifying department has the fewest orders?',0,'Design has 36 orders and Service has 42. Both clear 30, and 36 is the smaller total.'],
-  ['Available seats by session',['Morning','Midday','Afternoon','Evening'],[14,23,18,26],'A group of 17 needs a session with enough seats and as few empty seats as possible. Which session should the clerk choose?',2,'Afternoon has 18 seats, leaving just one seat empty. Morning is too small.'],
-  ['Unfilled orders by location',['East','Central','North','West'],[32,19,27,40],'A team will help the location with the second-largest backlog. Where should the team go?',0,'West has the largest backlog at 40. East is next with 32.'],
-  ['Deliveries by route',['Bayou','River','Cypress','Lake'],[41,36,48,32],'The supervisor checks routes with at least 35 but fewer than 40 deliveries. Which route needs a check?',1,'River has 36 deliveries. Lake falls below 35, and the two other routes exceed 40.'],
-  ['Orders shipped by day',['Monday','Tuesday','Wednesday','Thursday'],[27,31,29,38],'After which day did orders drop before rising again?',1,'Tuesday’s 31 fell to 29 on Wednesday. The count then rose to 38 on Thursday.']
-];
-function warmContent(){
- const [title,labels,values,q,right,why]=warmups[sample],answered=warmAnswer!==-1;
- return '<div class="warmFig"><h3>'+title+'</h3>'+hbars(labels,values)+'</div><div class="warmQ"><h3>'+q+'</h3><div class="minigrid">'+labels.map((l,i)=>btn('warm:'+i,'<span class="letter">'+abc[i]+'</span>'+l,'pick'+(answered&&i===right?' right':answered&&i===warmAnswer?' wrong':''),'aria-pressed="'+(warmAnswer===i)+'"')).join('')+'</div>'+(answered?'<p class="feedback '+(warmAnswer===right?'good':'wrong')+'" role="status"><b>'+(warmAnswer===right?'Correct. ':'Take another look. ')+'</b>'+why+'</p>':'')+'</div>';
+  return '<header class="topbar"><div class="row shell"><div class="left">'+btn('home',logo,'brand','aria-label="CurioForge test home"')+'<nav class="tabs" aria-label="Main">'+[['practice','Timed test'],['history','Score history'],['guide','Score guide']].map(([id,t])=>btn(id,t,id===active?'active':'',id===active?'aria-current="page"':'')).join('')+'</nav></div><div class="left mode">'+icon(SCHOOL?'account':'screen')+'<span>'+esc(SCHOOL?account:'This device')+'</span></div></div></header>';
 }
 function home(){
  const a=db.live;
- const buttons=a?btn('resume',icon('play')+'Resume test','gold')+btn('discard','Start over','ghost'):btn('start',icon('play')+'Start timed test','gold')+btn('untimed','Practice untimed','ghost');
- const status=a?'<p class="ongoing">'+mode(a)+' · '+answered(a)+' of 38 answered'+(a.timed?' · <span data-timer></span> left':'')+'</p>':'';
+ const buttons=a?btn('resume',icon('play')+'Resume test','gold')+btn('discard','Start over','ghost'):btn('start',icon('play')+'Start timed test','gold');
+ const status=a?'<p class="ongoing">'+answered(a)+' of 38 answered · <span data-timer></span> left</p>':'';
  mount('home',nav()+'<main class="shell home">'+(!canSave?'<div class="note warning">Storage is unavailable. Keep this page open until you finish and print your results.</div>':'')+
  '<div class="hero"><div class="heroCopy"><div class="kicker">ACT® WorkKeys® Practice</div><h1>Graphic Literacy</h1><div class="meta"><span>'+icon('quiz')+'38 questions</span><span>'+icon('clock')+'55 minutes</span><span>'+icon('signal')+'Levels 3–7</span></div>'+status+'<div class="actions">'+buttons+'</div></div><div class="heroArt" aria-hidden="true">'+document.getElementById('heroart').innerHTML+'</div></div>'+
- '<div class="row homeHead"><div class="left"><h2>Quick warm-up</h2><span class="tag">Unscored</span></div>'+btn('newWarm',icon('sync')+'New question','link')+'</div><section class="panel warm" id="warm" aria-label="Warm-up question">'+warmContent()+'</section>'+foot+'</main>');
+ '<section class="panel directions"><h2>Test directions</h2><ol>'+
+ '<li>'+icon('quiz')+'<b>Read the graphics</b><p>Choose one answer for each question. Some questions use the same graphic.</p></li>'+
+ '<li>'+icon('clock')+'<b>Watch the time</b><p>The clock keeps running if you leave. The test submits automatically after 55 minutes.</p></li>'+
+ '<li>'+icon('download')+'<b>Save your scorecard</b><p>After you submit, download your scorecard as a PNG or print a copy for your records.</p></li>'+
+ '</ol></section>'+foot+'</main>');
 }
-function confirmStart(timed){
- const instructions='<p>Use each workplace graphic to choose the best of four answers. Some graphics have more than one question.</p><ul class="instructions"><li>'+icon('clock')+'<span>'+(timed?'<b>55 minutes, no pause.</b> The timer keeps running if you leave. Your answers submit when time runs out.':'<b>Work at your own pace.</b> There is no deadline. Return to the same browser to pick up where you left off.')+'</span></li><li>'+icon('flag')+'<span>Flag questions to revisit. You can skip, change answers and cross out options before submitting.</span></li><li>'+icon('quiz')+'<span>Answer all 38. Six trial questions count only toward your extra practice feedback. There is no penalty for guessing.</span></li></ul>'+
- '<div class="note small">'+(SCHOOL?'Your practice score will be saved to your teacher’s private spreadsheet under '+esc(account)+'.':canSave?'Progress and scores stay in this browser. On a shared computer, clear your history after saving your results.':'This browser blocks saving. Keep the tab open and print your results.')+'</div>';
- dialog(timed?'Ready for the timed test?':'Untimed practice',instructions+'<div class="actions end">'+btn('close','Cancel','light')+btn(timed?'beginTimed':'beginFree',timed?'Start 55-minute test':'Begin practice','primary')+'</div>');
+function confirmStart(){
+ const instructions='<p>Answer all 38 questions. Only 32 count toward your estimated score. The six trial questions are unmarked, so give each question your best try.</p>'+
+ '<ul class="instructions"><li>'+icon('clock')+'<span><b>55 minutes, no pause.</b> Your test submits when time runs out.</span></li>'+
+ '<li>'+icon('quiz')+'<span>Use Previous and Next to move between questions. You can change your answers until you submit.</span></li>'+
+ '<li>'+icon('download')+'<span>You’ll receive a scorecard with your totals. You won’t see answers or explanations.</span></li></ul>'+
+ (db.unfinishedPractice?'<p class="note warning">Starting this test replaces your unfinished practice session.</p>':'')+
+ '<div class="note small">'+(SCHOOL?'Your score will be saved to your teacher’s private spreadsheet under '+esc(account)+'.':canSave?'Progress and scores stay in this browser. On a shared computer, clear your score history after saving your results.':'This browser blocks saving. Keep the tab open and print your results.')+'</div>';
+ dialog('Ready for the timed test?',instructions+'<div class="actions end">'+btn('close','Cancel','light')+btn('beginTimed','Start 55-minute test','primary')+'</div>');
 }
-function begin(timed){
+function begin(){
  if(db.live)return showQuestion();
+ delete db.unfinishedPractice;
+ result=null;
  const ids=drawGroups(bank,db.recent[0],db.recent[1]);
  const now=Date.now();
- db.live={id:now.toString(36)+'-'+Math.random().toString(36).slice(2,10),start:now,timed,ids,answers:Array(38).fill(-1),flags:[],elim:Array(38).fill(0),orders:ids.flatMap(id=>bank[id].items.map(()=>shuffled([0,1,2,3]))),at:0};
- db.recent=[ids,...db.recent].slice(0,2);showClock=true;filter='all';save();showQuestion();
+ db.live={id:now.toString(36)+'-'+Math.random().toString(36).slice(2,10),start:now,timed:true,ids,answers:Array(38).fill(-1),elim:Array(38).fill(0),orders:ids.flatMap(id=>bank[id].items.map(()=>shuffled([0,1,2,3]))),at:0};
+ db.recent=[ids,...db.recent].slice(0,2);showClock=true;save();showQuestion();
 }
-const answered=a=>a.answers.filter(x=>x>=0).length;
+const answered=a=>a.stats?a.answered:a.answers.filter(x=>x>=0).length;
 const correct=(a,i)=>a.answers[i]!==-1&&a.orders[i][a.answers[i]]===0;
 function tally(a){
+ if(a.stats)return a.stats;
  const qs=flatten(bank,a.ids),count=fn=>qs.reduce((acc,q,i)=>{if(fn(q,i)){acc.total++;if(correct(a,i))acc.hit++;}return acc;},{hit:0,total:0});
- return {qs,core:count(q=>!q.trial),all:count(()=>true),trial:count(q=>q.trial),stretch:count(q=>!q.trial&&q.level>=5),bySkill:Object.keys(skills).map(k=>count(q=>!q.trial&&q.skill===k)),byLevel:[3,4,5,6,7].map(l=>count(q=>!q.trial&&q.level===l))};
+ return {core:count(q=>!q.trial),all:count(()=>true),trial:count(q=>q.trial),stretch:count(q=>!q.trial&&q.level>=5),bySkill:Object.keys(skills).map(k=>count(q=>!q.trial&&q.skill===k)),byLevel:[3,4,5,6,7].map(l=>count(q=>!q.trial&&q.level===l))};
 }
 function tick(){
  if(!db.live)return;
  if(expiration())return finish(true);
  const a=db.live;
- if(!a.timed)return;
  const left=LENGTH-(Date.now()-a.start);
  for(const el of all('[data-timer]')){el.textContent=clock(left);el.closest('.ticker')?.classList.toggle('urgent',left<300000);}
  if(left<=300000&&!a.warned){a.warned=true;save();notify('Five minutes or less remain.');}
 }
-function testHead(a,review=false){
- const timer=a.timed?btn('clock',icon('clock')+(showClock?'<span data-timer role="timer"></span>':'Show time'),'ticker','title="'+(showClock?'Hide timer':'Show timer')+'" aria-label="'+(showClock?'Hide time remaining':'Show time remaining')+'"'):'<span class="tag">Untimed</span>';
- return '<header class="topbar testTop"><div class="row wide"><div class="left">'+btn(review?'report':'exit',logo,'brand','aria-label="'+(review?'Back to score':'Exit test')+'"')+'<span class="subject">Graphic Literacy</span></div><div class="left tools">'+(review?'<span class="tag">Answer review</span>'+btn('report','Results','light'):timer+btn('map',icon('grid')+'Review','light')+btn('exit','Exit',''))+'</div></div><div class="progress"><div id="meter" style="width:'+(review?100*(reviewAt+1)/reviewList.length:100*answered(a)/38)+'%"></div></div></header>';
+function testHead(a){
+ const timer=btn('clock',icon('clock')+(showClock?'<span data-timer role="timer"></span>':'Show time'),'ticker','title="'+(showClock?'Hide timer':'Show timer')+'" aria-label="'+(showClock?'Hide time remaining':'Show time remaining')+'"');
+ return '<header class="topbar testTop"><div class="row wide"><div class="left">'+btn('exit',logo,'brand','aria-label="Exit test"')+'<span class="subject">Graphic Literacy</span></div><div class="left tools">'+timer+btn('submit','Submit test','light')+btn('exit','Exit')+'</div></div><div class="progress"><div id="meter" style="width:'+100*answered(a)/38+'%"></div></div></header>';
 }
 function currentGroup(){
- const a=view==='review'?result:db.live,i=view==='review'?reviewList[reviewAt]:a.at;
- return bank[flatten(bank,a.ids)[i].id];
+ const a=db.live;
+ return bank[flatten(bank,a.ids)[a.at].id];
 }
-function choiceList(a,i,q,review){
+function choiceList(a,i,q){
  return a.orders[i].map((k,j)=>{
     const picked=a.answers[i]===j,eliminated=Boolean(a.elim[i]&(1<<j));
     const answer='<span class="letter">'+abc[j]+'</span><span>'+esc(q.choices[k])+'</span>';
-    if(review)return '<div class="pick '+(!k?'right':picked?'wrong':'')+'">'+answer+(!k?'<b class="ml small">'+(picked?'Your answer · Correct':'Correct')+'</b>':picked?'<b class="ml small">Your answer</b>':'')+'</div>';
     const cmd=eliminated?'Restore ':'Cross out ';
     return '<div class="answerrow">'+btn('answer:'+j,answer+(picked?'<span class="ml">'+icon('check')+'</span>':''),'pick'+(picked?' selected':'')+(eliminated?' eliminated':''),'aria-pressed="'+picked+'" '+(eliminated?'disabled':''))+btn('cross:'+j,icon(eliminated?'sync':'cross'),'dismiss','title="'+cmd+abc[j]+'" aria-label="'+cmd+abc[j]+'" aria-pressed="'+eliminated+'" '+(picked?'disabled':''))+'</div>';
  }).join('');
 }
-function flagLabel(a,i){return a.flags.includes(i)?icon('marked')+'Flagged':icon('flag')+'Flag';}
-function showQuestion(review=false){
- const a=review?result:db.live,i=review?reviewList[reviewAt]:a.at,q=flatten(bank,a.ids)[i],g=bank[q.id],last=review?reviewAt===reviewList.length-1:i===37;
+function showQuestion(){
+ const a=db.live;
+ if(!a)return home();
+ const i=a.at,q=flatten(bank,a.ids)[i],g=bank[q.id],last=i===37;
  const first=i-q.j,range=g.items.length===1?'Question '+(i+1):'Questions '+(first+1)+'–'+(first+g.items.length);
- const flag=review?'<span class="tag">Level '+q.level+(q.trial?' · Trial':'')+'</span>':btn('flag',flagLabel(a,i),'flag','aria-pressed="'+a.flags.includes(i)+'"');
- const verdict=correct(a,i)?'Correct':a.answers[i]===-1?'Unanswered':'Incorrect';
- const explanation=review?'<div class="note rationale"><h3>'+verdict+' · '+skills[q.skill]+'</h3><p>'+esc(q.why)+'</p></div>':'<div class="row choiceFoot"><span class="muted small">Choose one answer.</span>'+btn('clear','Clear answer','link',a.answers[i]<0?'disabled':'')+'</div>';
- const status=review?'<span>Review '+(reviewAt+1)+' of '+reviewList.length+'</span>':'<span id="count">'+answered(a)+' of 38 answered</span><span class="saveMessage">'+(canSave?'Saved in this browser':'Keep this tab open')+'</span>';
- const controls=btn('prev','Previous','light',(review?reviewAt===0:i===0)?'disabled':'')+btn('next',last?(review?'Back to results':'Review answers'):'Next','primary');
- mount(review?'review':'test',testHead(a,review)+'<main class="wide work"><section class="panel exhibit"><div class="row panelhead"><div><p class="kicker">'+range+'</p><h2>'+esc(g.title)+'</h2></div>'+btn('zoom',icon('zoom')+'Enlarge','link')+'</div><div class="figureBody">'+graphic(g)+'</div></section>'+
- '<section class="panel task"><div class="row"><h1 data-focus>Question '+(i+1)+' <span>of 38</span></h1>'+flag+'</div><h2 id="prompt">'+esc(q.text)+'</h2><div class="choices" role="group" aria-labelledby="prompt">'+choiceList(a,i,q,review)+'</div>'+explanation+'</section></main>'+
+ const choiceFoot='<div class="row choiceFoot"><span class="muted small">Choose one answer.</span>'+btn('clear','Clear answer','link',a.answers[i]<0?'disabled':'')+'</div>';
+ const status='<span id="count">'+answered(a)+' of 38 answered</span><span class="saveMessage">'+(canSave?'Saved in this browser':'Keep this tab open')+'</span>';
+ const controls=btn('prev','Previous','light',i===0?'disabled':'')+btn(last?'submit':'next',last?'Submit test':'Next','primary');
+ mount('test',testHead(a)+'<main class="wide work"><section class="panel exhibit"><div class="row panelhead"><div><p class="kicker">'+range+'</p><h2>'+esc(g.title)+'</h2></div>'+btn('zoom',icon('zoom')+'Enlarge','link')+'</div><div class="figureBody">'+graphic(g)+'</div></section>'+
+ '<section class="panel task"><div class="row"><h1 data-focus>Question '+(i+1)+' <span>of 38</span></h1></div><h2 id="prompt">'+esc(q.text)+'</h2><div class="choices" role="group" aria-labelledby="prompt">'+choiceList(a,i,q)+'</div>'+choiceFoot+'</section></main>'+
  '<div class="testBottom"><div class="wide row"><div class="footstat">'+status+'</div><div class="actions">'+controls+'</div></div></div>');
 }
 function setAnswer(j,eliminate=false){
  const a=db.live,i=a.at,q=flatten(bank,a.ids)[i];
  if(eliminate){if(j===a.answers[i])return;a.elim[i]^=1<<j;}
  else{if(j>=0&&(a.elim[i]&(1<<j)))return;a.answers[i]=j;}
- save();$('.choices').innerHTML=choiceList(a,i,q,false);
+ save();$('.choices').innerHTML=choiceList(a,i,q);
  $('#count').textContent=answered(a)+' of 38 answered';$('#meter').style.width=100*answered(a)/38+'%';
  const clear=$('[data-do="clear"]');clear.disabled=a.answers[i]<0;
  if(j>=0)$('[data-do="'+(eliminate?'cross':'answer')+':'+j+'"]').focus({preventScroll:true});else $('#prompt').setAttribute('tabindex','-1'),$('#prompt').focus({preventScroll:true});
  notify(eliminate?(a.elim[i]&(1<<j)?'Crossed out ':'Restored ')+abc[j]:j<0?'Answer cleared':'Selected '+abc[j]);
-}
-function flag(){
- const a=db.live,i=a.at,has=a.flags.includes(i);
- if(has)a.flags=a.flags.filter(j=>i!==j);else a.flags.push(i);
- save();const f=$('[data-do="flag"]');f.innerHTML=flagLabel(a,i);f.setAttribute('aria-pressed',!has);
 }
 function navQuestion(n){db.live.at=Math.max(0,Math.min(n,37));save();showQuestion();}
 function zoomOpen(){
@@ -1007,41 +1000,30 @@ function zoomOpen(){
  dialog(esc(g.title),'<div class="row zoomhead"><span class="small muted">Scroll to see the full graphic.</span><div class="left">'+btn('smaller','−','light','aria-label="Zoom out"')+'<b id="zoomVal">100%</b>'+btn('bigger','+','light','aria-label="Zoom in"')+'</div></div><div class="zoompan"><div id="zoomCanvas">'+graphic(g)+'</div></div>','zoomdlg');scaleGraphic(0);
 }
 function scaleGraphic(n){zoom=Math.max(1,Math.min(2.25,zoom+n));$('#zoomVal').textContent=Math.round(zoom*100)+'%';$('#zoomCanvas').style.width=zoom*100+'%';$('#zoomCanvas').style.fontSize=zoom*1.12+'rem';$('[data-do="smaller"]').disabled=zoom===1;$('[data-do="bigger"]').disabled=zoom===2.25;}
-function map(filterChoice='all'){
- filter=filterChoice;
- const a=db.live,done=answered(a);
- const filters=[['all','All',38],['blank','Unanswered',38-done],['flag','Flagged',a.flags.length],['done','Answered',done]];
- const grid=a.answers.map((answer,i)=>{
-   const done=answer>=0,marked=a.flags.includes(i);
-   if((filter==='flag'&&!marked)||(filter==='blank'&&done)||(filter==='done'&&!done))return '';
-   const label='Question '+(i+1)+(done?', answered '+abc[answer]:', unanswered')+(marked?', flagged':'');
-   return btn('go:'+i,(i+1)+(marked?icon('marked'):''),'cell '+(done?'filled ':'')+(i===a.at?'here':''),'aria-label="'+label+'" title="'+label+'"');
- }).join('');
- dialog('Review answers','<p>Select any question to return to it. Blue numbers have answers.</p><div class="filters">'+filters.map(([k,t,n])=>btn('filter:'+k,t+' ('+n+')',k===filter?'current':'','aria-pressed="'+(k===filter)+'"')).join('')+'</div>'+(grid?'<div class="qgrid">'+grid+'</div>':'<div class="note">No questions in this group.</div>')+'<div class="row wrap dialogend">'+(a.timed?'<span class="ticker">'+icon('clock')+'<span data-timer></span></span>':'<span>Untimed</span>')+'<div class="actions">'+btn('close','Return to test','light')+btn('submit','Submit test','primary')+'</div></div>','mapdlg');tick();
-}
 function confirmSubmit(){
  const n=38-answered(db.live);
- dialog('Submit your answers?','<p>'+(n?'<strong>'+n+' unanswered question'+(n===1?' remains':'s remain')+'.</strong> Blank answers count as incorrect.':'You answered all 38 questions.')+' You cannot change your answers after submitting.</p><div class="actions end">'+btn('map','Keep reviewing','light')+btn('final','Submit now','primary')+'</div>');
+ dialog('Submit your test?','<p>'+(n?'<strong>'+n+' unanswered question'+(n===1?' remains':'s remain')+'.</strong> Blank answers earn no points.':'You answered all 38 questions.')+' Submission is final. You’ll see your scorecard and won’t be able to reopen the questions.</p><div class="actions end">'+btn('close','Keep working','light')+btn('final','Submit now','primary')+'</div>');
 }
 function exitTest(){
- dialog('Leave this test?','<p>'+(canSave?'Your progress is saved in this browser.': 'Closing this tab may erase your progress.')+(db.live.timed?' <b>The 55-minute clock keeps running.</b>':' You can resume from the practice page.')+'</p><div class="actions end">'+btn('close','Keep working','light')+btn('home','Leave test','primary')+'</div>');
+ dialog('Leave this test?','<p>'+(canSave?'Your progress is saved in this browser.':'Closing this tab may erase your progress.')+' <b>The 55-minute clock keeps running.</b></p><div class="actions end">'+btn('close','Keep working','light')+btn('home','Leave test','primary')+'</div>');
+}
+// Completed attempts keep only the fields used for a scorecard and score history.
+function scoreRecord(a){
+ const {id,start,end,timed,expired}=a;
+ const record={id,start,end,timed,expired,answered:answered(a),stats:tally(a)};
+ return record;
 }
 function finish(expired){
  const a=db.live;if(!a)return;
- a.end=expired?a.start+LENGTH:Date.now();a.expired=expired;db.live=null;
- if(SCHOOL)a.sync='pending';
- db.history.unshift(a);db.history=db.history.slice(0,30);
- save();report(a);
-}
-function review(which,idx){
- const a=result,qs=flatten(bank,a.ids);
- reviewList=qs.map((q,i)=>i).filter(i=>which==='all'||(which==='miss'&&!correct(a,i))||(which==='flag'&&a.flags.includes(i))||(which==='stretch'&&qs[i].level>=5&&!qs[i].trial)||(which===qs[i].skill&&!qs[i].trial));
- reviewAt=Math.max(0,reviewList.indexOf(idx));if(reviewList.length)showQuestion(true);
+ a.end=expired?a.start+LENGTH:Date.now();a.expired=expired;
+ const record=scoreRecord(a);
+ db.live=null;
+ db.history.unshift(record);db.history=db.history.slice(0,30);
+ save();report(record);
 }
 const frac=o=>o.hit+' / '+o.total;
 const pct=o=>Math.round(o.hit*100/o.total)+'%';
-function barLine(text,group,action){
- const label=action?btn('skill:'+action,text,'link','title="Review '+text.toLowerCase()+'"'):text;
+function barLine(label,group){
  return '<div class="skillbar"><div class="row">'+label+'<b>'+frac(group)+'</b></div><div class="track"><div style="width:'+pct(group)+'"></div></div></div>';
 }
 function syncText(a){
@@ -1049,28 +1031,23 @@ function syncText(a){
  return a.sync==='saved'?'Saved to your teacher’s spreadsheet.':a.sync==='sending'?'Saving to your teacher’s spreadsheet…':'Your teacher’s copy has not been confirmed. Keep this tab open. '+btn('retry','Retry save','light');
 }
 function report(a){
- result=a;const v=tally(a),miss=38-v.all.hit,blank=38-answered(a);
- const weak=Object.keys(skills).sort((x,y)=>{const [p,r]=[x,y].map(k=>v.bySkill[Object.keys(skills).indexOf(k)]);return p.hit/p.total-r.hit/r.total;})[0];
- const next=v.core.hit===32?(miss?'Review your trial questions for the remaining missed items.':'Try a fresh timed set and explain which evidence rules out each alternative.'):'<b>'+skills[weak]+'.</b> '+tips[weak];
+ result=a;
+ const v=tally(a),blank=38-answered(a);
  const est=estimate(v.core.hit);
  const measures=[['Estimated scale score',est.scale,'Practice range 65–90'],['Estimated level',est.level,est.goal],['Scored questions',frac(v.core),pct(v.core)+' correct'],['Time used',clock(a.end-a.start),blank+' unanswered']];
- const targetText=est.scale<78?'Aim for 78 to reach the Level 5 target.':est.scale<82?'You reached the Level 5 target. Aim for 82 to reach Level 6.':'You reached the Level 6 or higher target.';
- const feedback='<div class="estimate"><p><b>'+targetText+'</b> This Graphic Literacy estimate uses the ACT P11AI practice conversion. Only official results across all three tests can earn a certificate.</p><div class="miniStats"><span>Levels 5–7 <b>'+frac(v.stretch)+'</b></span><span>Trial questions <b>'+frac(v.trial)+'</b></span><span>All questions <b>'+frac(v.all)+'</b></span></div></div>';
- const badges=v.qs.map((q,i)=>btn('viewq:'+i,String(i+1)+(a.flags.includes(i)?icon('marked'):''),'cell '+(correct(a,i)?'right':a.answers[i]===-1?'skipped':'wrong'),'title="Question '+(i+1)+' · '+(correct(a,i)?'Correct':a.answers[i]<0?'Unanswered':'Incorrect')+(q.trial?' · Trial':'')+'"')).join('');
- const rows=Object.entries(skills).map(([k,name],i)=>barLine(name,v.bySkill[i],k)).join('');
+ const feedback='<div class="estimate"><p>Only the 32 scored questions count toward your estimate. The total for all 38 includes the six trial questions. This practice score uses the ACT P11AI conversion and is an estimate only.</p><div class="miniStats"><span>Levels 5–7 <b>'+frac(v.stretch)+'</b></span><span>All questions <b>'+frac(v.all)+'</b></span><span>Attempt <b>'+esc(a.id)+'</b></span></div></div>';
+ const rows=Object.values(skills).map((name,i)=>barLine(name,v.bySkill[i])).join('');
  const levels=v.byLevel.map((g,i)=>barLine('Level '+(i+3),g)).join('');
- mount('report',nav()+'<main class="shell inner results"><div class="row wrap titleRow"><div><p class="kicker">'+mode(a)+' · '+date(a.end)+'</p><h1>Practice results</h1></div><div class="actions noprint">'+btn('print',icon('print')+'Print / PDF','light')+btn('card',icon('download')+'Save scorecard','primary')+'</div></div>'+
+ mount('report',nav()+'<main class="shell inner results"><div class="row wrap titleRow"><div><p class="kicker">'+mode(a)+' · '+date(a.end)+'</p><h1>Practice scorecard</h1></div><div class="actions noprint">'+btn('print',icon('print')+'Print / PDF','light')+btn('card',icon('download')+'Save scorecard','primary')+'</div></div>'+
  (a.expired?'<p class="note warning">Time expired. Your answers were submitted automatically at 55 minutes.</p>':'')+
  '<section class="totals">'+measures.map(([title,v,d])=>'<div><span>'+title+'</span><strong>'+v+'</strong><small>'+d+'</small></div>').join('')+'</section>'+feedback+
- '<div class="row wrap reportActions"><p class="small muted" id="sync" role="status">'+syncText(a)+'</p><div class="actions wrap noprint">'+btn('reviewAll','Review all','light')+(a.flags.length?btn('reviewFlag','Flagged ('+a.flags.length+')','light'):'')+(miss?btn('reviewMiss','Review missed ('+miss+')','primary'):'')+'</div></div>'+
- '<div class="reportGrid"><section class="panel"><h2>By skill</h2><p class="small muted">Select a skill to review its scored questions.</p>'+rows+'</section><section class="panel"><h2>By difficulty</h2><p class="small muted">Question levels describe the skills practiced.</p>'+levels+'</section></div>'+
- '<section class="note nextstep"><h3>What to practice next</h3><p>'+next+'</p><p class="small">For the Gold goal, watch your accuracy on Levels 5–7 alongside your foundation skills. This is an independent practice score. '+btn('guide', 'How scoring works','link noprint')+'</p>'+btn('stretch','Review Level 5–7 questions','light noprint')+'</section>'+
- '<section class="panel breakdown noprint"><h2>Answer review</h2><p class="small muted">Select a number to see the graphic, your choice and the explanation.</p><div class="answerkey"><span class="tag good">Correct</span><span class="tag wrong">Incorrect</span><span class="tag">Unanswered</span></div><div class="qgrid">'+badges+'</div></section>'+foot+'</main>');
+ '<div class="reportActions"><p class="small muted" id="sync" role="status">'+syncText(a)+'</p></div>'+
+ '<div class="reportGrid"><section class="panel"><h2>By skill</h2>'+rows+'</section><section class="panel"><h2>By question level</h2>'+levels+'</section></div>'+foot+'</main>');
 }
 function guide(){
- mount('guide',nav('guide')+'<main class="shell inner guide"><div class="row wrap titleRow"><h1>Score guide</h1>'+btn('home','Practice home','primary')+'</div>'+
- '<section class="panel"><div class="kicker">Your goal</div><h2>Build toward Gold</h2><p>To earn an ACT WorkKeys National Career Readiness Certificate at Gold, you need at least Level 5 on each of three official assessments. Platinum requires Level 6 or higher on all three.</p><p><b>Graphic Literacy</b> is one of those assessments. The others are Applied Math and Workplace Documents.</p><div class="note"><b>Look at the whole set.</b> Work on getting the Level 3 and 4 lookups right, then use the Level 5–7 review to practice connecting evidence across graphics.</div></section>'+
- '<section class="panel"><h2>Reading your practice results</h2><p>The timed test gives you 55 minutes for 38 questions. Each practice set has 17 workplace exhibits. You can use the same exhibit for more than one question.</p><p><b>32 scored questions</b> count toward your main result. Six trial items are mixed in, so answer every question. You get one point for each correct answer. A blank counts as a miss. You can review all 38 explanations afterward.</p>'+
+ mount('guide',nav('guide')+'<main class="shell inner guide"><div class="row wrap titleRow"><h1>Score guide</h1>'+btn('home','Test home','primary')+'</div>'+
+ '<section class="panel"><div class="kicker">Your goal</div><h2>Build toward Gold</h2><p>To earn an ACT WorkKeys National Career Readiness Certificate at Gold, you need at least Level 5 on each of three official assessments. Platinum requires Level 6 or higher on all three.</p><p><b>Graphic Literacy</b> is one of those assessments. The others are Applied Math and Workplace Documents.</p><div class="note"><b>Look at the whole set.</b> Levels 3 and 4 focus on finding and comparing information. Levels 5–7 often require you to connect evidence across graphics.</div></section>'+
+ '<section class="panel"><h2>Reading your practice results</h2><p>The timed test gives you 55 minutes for 38 questions. Each practice set has 17 workplace exhibits. You can use the same exhibit for more than one question.</p><p><b>32 scored questions</b> count toward your main result. Six trial items are mixed in, so answer every question. You get one point for each correct answer. A blank earns no points. The scorecard shows totals by skill and level without identifying individual questions.</p>'+
  dataTable(['Skill level','Scored items','What to practice'],[[3,4,'Read a value or follow a step.'],[4,6,'Compare entries and spot patterns.'],[5,9,'Connect charts and make decisions.'],[6,8,'Read complex displays with several variables.'],[7,5,'Justify a choice using multiple pieces of evidence.']])+
  '<p>The question bank contains '+flatten(bank,Object.keys(bank)).length+' original items. Your last set of graphics is excluded from the next draw while your browser keeps its history. Similar skills and question formats will come back with different data.</p></section>'+
  '<section class="panel"><h2>How the estimate works</h2><p>We use the P11AI Graphic Literacy practice table to estimate a scale score from the 32 scored answers. The six trial answers are excluded. A scale score is different from a percentage. For example, 18 correct on the scored items converts to 78.</p>'+
@@ -1081,11 +1058,11 @@ function guide(){
 function historyPage(){
  const entries=db.history.map((a,i)=>{
    const v=tally(a);
-   return '<div class="histrow"><div><b>'+date(a.end)+'</b><div class="small muted">'+mode(a)+' · '+clock(a.end-a.start)+(a.expired?' · Time expired':'')+(SCHOOL?(a.sync==='saved'?' · Sent to teacher':' · Save pending'):'')+'</div></div><div><strong>'+estimate(v.core.hit).scale+'</strong><div class="small muted">Est. scale · '+(estimate(v.core.hit).level==='Below 3'?'Below Level 3':'Level '+estimate(v.core.hit).level)+'</div></div><div><strong>'+frac(v.core)+'</strong><div class="small muted">Scored</div></div>'+btn('past:'+i,'View results','light')+'</div>';
+   return '<div class="histrow"><div><b>'+date(a.end)+'</b><div class="small muted">'+mode(a)+' · '+clock(a.end-a.start)+(a.expired?' · Time expired':'')+(SCHOOL?(a.sync==='saved'?' · Sent to teacher':' · Save pending'):'')+'</div></div><div><strong>'+estimate(v.core.hit).scale+'</strong><div class="small muted">Est. scale · '+(estimate(v.core.hit).level==='Below 3'?'Below Level 3':'Level '+estimate(v.core.hit).level)+'</div></div><div><strong>'+frac(v.core)+'</strong><div class="small muted">Scored</div></div>'+btn('past:'+i,'View scorecard','light')+'</div>';
  }).join('');
- mount('history',nav('history')+'<main class="shell inner"><div class="row wrap titleRow"><h1>Practice history</h1>'+(entries?'<div class="actions">'+btn('erase','Clear history','light')+btn('csv',icon('download')+'Export CSV','primary')+'</div>':'')+'</div>'+
- (db.live?'<div class="row wrap note"><b>'+mode(db.live)+' test in progress'+(db.live.timed?' · <span data-timer></span> left':'')+'</b>'+btn('resume','Resume test','primary')+'</div>':'')+
- '<div class="panel hist">'+(entries||'<div class="empty">'+icon('history')+'<h2>No completed attempts yet</h2><p>Finish a practice test to see your results here.</p>'+btn('home','Practice home','primary')+'</div>')+'</div>'+
+ mount('history',nav('history')+'<main class="shell inner"><div class="row wrap titleRow"><h1>Score history</h1>'+(entries?'<div class="actions">'+btn('erase','Clear history','light')+btn('csv',icon('download')+'Export CSV','primary')+'</div>':'')+'</div>'+
+ (db.live?'<div class="row wrap note"><b>'+mode(db.live)+' test in progress'+' · <span data-timer></span> left</b>'+btn('resume','Resume test','primary')+'</div>':'')+
+ '<div class="panel hist">'+(entries||'<div class="empty">'+icon('history')+'<h2>No completed attempts yet</h2><p>Finish a practice test to see your results here.</p>'+btn('home','Test home','primary')+'</div>')+'</div>'+
  '<p class="note small">'+(canSave?'This browser keeps your latest 30 completed attempts. ':'Storage is unavailable. Export your history before closing. ')+(SCHOOL?'Clearing local history leaves the teacher’s spreadsheet intact.':'On shared devices, other people using this browser profile can see these scores. Export your results and clear your history when finished.')+'</p>'+foot+'</main>');
 }
 function downloadScores(){
@@ -1098,21 +1075,15 @@ function resetAsk(abandon){
 }
 function action(cmd){
  if(expiration())return finish(true);
- const [doit,value]=cmd.split(':'),n=Number(value),rv=view==='review';
+ const [doit,value]=cmd.split(':'),n=Number(value);
  switch(doit){
   case 'close':return closeModal();
   case 'home':case 'practice':return home();
   case 'history':return historyPage();
   case 'guide':return guide();
-  case 'start':case 'untimed':return confirmStart(doit==='start');
-  case 'beginTimed':case 'beginFree':return begin(doit==='beginTimed');
-  case 'warm':warmAnswer=n;$('#warm').innerHTML=warmContent();$('[data-do="warm:'+n+'"]').focus({preventScroll:true});return;
-  case 'newWarm':sample=(sample+1)%warmups.length;warmAnswer=-1;$('#warm').innerHTML=warmContent();return;
+  case 'start':return confirmStart();
+  case 'beginTimed':return begin();
   case 'resume':return showQuestion();
-  case 'map':return map();
-  case 'filter':return map(value);
-  case 'go':return navQuestion(n);
-  case 'flag':return flag();
   case 'zoom':return zoomOpen();
   case 'bigger':case 'smaller':return scaleGraphic(doit==='bigger'?.25:-.25);
   case 'answer':return setAnswer(n);
@@ -1120,26 +1091,20 @@ function action(cmd){
   case 'cross':return setAnswer(n,true);
   case 'prev':case 'next':{
     const step=doit==='prev'?-1:1;
-    if(rv){if(reviewAt+step>=reviewList.length)return report(result);reviewAt=Math.max(0,reviewAt+step);return showQuestion(true);}
-    if(db.live.at+step===38)return map();return navQuestion(db.live.at+step);
+    if(!db.live||view!=='test')return;
+    if(db.live.at+step===38)return confirmSubmit();
+    return navQuestion(db.live.at+step);
   }
   case 'submit':return confirmSubmit();
   case 'final':return finish(false);
   case 'exit':return exitTest();
   case 'clock':showClock=!showClock;$('.testTop').outerHTML=testHead(db.live);tick();$('[data-do="clock"]').focus({preventScroll:true});return;
-  case 'report':return report(result);
   case 'past':return report(db.history[n]);
-  case 'viewq':return review('all',n);
-  case 'reviewMiss':return review('miss');
-  case 'reviewAll':return review('all');
-  case 'reviewFlag':return review('flag');
-  case 'stretch':return review('stretch');
-  case 'skill':return review(value);
   case 'csv':return downloadScores();
   case 'card':return cardDialog();
   case 'saveCard':return saveCard();
   case 'print':return window.print();
-  
+
   case 'discard':case 'erase':return resetAsk(doit==='discard');
   case 'reset':db.live=null;save();return home();
   case 'wipe':db.history=[];result=null;save();return historyPage();
@@ -1149,10 +1114,18 @@ document.addEventListener('click',e=>{const target=e.target.closest('button[data
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||modal.open||e.repeat)return;
  const k=e.key.toUpperCase();
- if(view==='test'&&['A','B','C','D','1','2','3','4','F'].includes(k)){e.preventDefault();action(k==='F'?'flag':'answer:'+(abc.indexOf(k)>=0?abc.indexOf(k):Number(k)-1));}
- if(['test','review'].includes(view)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();action(e.key==='ArrowLeft'?'prev':'next');}
+ if(view==='test'&&['A','B','C','D','1','2','3','4'].includes(k)){e.preventDefault();action('answer:'+(abc.indexOf(k)>=0?abc.indexOf(k):Number(k)-1));}
+ if(view==='test'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();action(e.key==='ArrowLeft'?'prev':'next');}
 });
-window.addEventListener('storage',e=>{if(e.key!==key||!e.newValue)return;const was=db.live?.id;db=JSON.parse(e.newValue);if(view==='test'&&was===db.live?.id)showQuestion();else if(view==='history')historyPage();else home();});
+window.addEventListener('storage',e=>{
+ if(e.key!==key||!e.newValue)return;
+ const was=db.live?.id;
+ db=readState(e.newValue);
+ if(view==='test'&&db.live&&was===db.live.id)showQuestion();
+ else if(view==='history')historyPage();
+ else if(was&&db.history[0]?.id===was)report(db.history[0]);
+ else home();
+});
 document.addEventListener('visibilitychange',tick);
 window.addEventListener('pageshow',tick);
 function initialize(data){
@@ -1195,7 +1168,7 @@ function saveCard(){
  c.toBlob(blob=>{
    if(!blob||!modal.open||view!=='report'||pin!==result.id)return;
    const url=URL.createObjectURL(blob);
-   dialog('Your scorecard','<img id="cardPreview" alt="Scorecard preview" style="width:100%;display:block;border:1px solid #ccd9eb;border-radius:8px"><p class="note small">Attach <b>'+esc(filename)+'</b> to your Classroom assignment. If the file does not download, use the link below or save the image.</p><div class="row wrap"><a id="getPNG">Download PNG</a>'+btn('close','Done','primary')+'</div>','mapdlg');
+   dialog('Your scorecard','<img id="cardPreview" alt="Scorecard preview" style="width:100%;display:block;border:1px solid #ccd9eb;border-radius:8px"><p class="note small">Attach <b>'+esc(filename)+'</b> to your Classroom assignment. If the file does not download, use the link below or save the image.</p><div class="row wrap"><a id="getPNG">Download PNG</a>'+btn('close','Done','primary')+'</div>','carddlg');
    const link=$('#getPNG');link.href=url;link.download=filename;$('#cardPreview').src=url;
    setTimeout(()=>{modal.addEventListener('close',()=>{URL.revokeObjectURL(url);if($('#cardPreview'))modal.innerHTML='';},{once:true});},150);
    link.click();
