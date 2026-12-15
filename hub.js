@@ -4,7 +4,8 @@
   const program = $('program');
   const shuffle = $('surprise');
   const cards = [...document.querySelectorAll('.game')].map(link => ({
-    link, programs: link.dataset.for.split(' '), path: link.getAttribute('href')
+    link, programs: link.dataset.for.split(' '), path: link.getAttribute('href'),
+    programPicker: link.dataset.programPicker === 'true'
   }));
   const layerRoutes = {ps: 'photoshop', ai: 'illustrator', id: 'indesign'};
   let matches = [];
@@ -46,13 +47,13 @@
     program.value = filter;
     program.parentElement.classList.toggle('active',!all);
     matches = [];
-    for (const {link,programs,path} of cards) {
+    for (const {link,programs,path,programPicker} of cards) {
       const show = all || programs.includes(filter);
       link.hidden = !show;
       if (!show) continue;
       matches.push(link);
       let route = path;
-      if (!all) {
+      if (!all && !programPicker) {
         route += '?program=' + filter;
         if (path.endsWith('/layer-logic.html')) route += '#ll-' + layerRoutes[filter];
       }

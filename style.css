@@ -79,6 +79,7 @@ h1 {font-size:clamp(2.1rem,3.04vw,2.625rem);line-height:1.12;letter-spacing:-.05
 .menu {--center:#386ba9;--side:#1a375d;--light:#a1d9ff}
 .panels {--center:#ab6238;--side:#5e3522;--light:#ffcf8c}
 .tools {--center:#28737e;--side:#133b48;--light:#83eff6}
+.shortcuts {--center:#627b35;--side:#293f25;--light:#d6ed9e}
 .cover {isolation:isolate;position:relative;display:grid;place-items:center;height:var(--image-height);overflow:hidden;color:var(--light);background:radial-gradient(ellipse 68% 144% at 51% 38%,var(--center) 1%,var(--side) 92%)}
 .cover::before {position:absolute;inset:0;content:"";opacity:.15;background-image:radial-gradient(currentColor .85px, transparent .95px);background-size:14px 14px;mask-image:linear-gradient(90deg,#000,transparent 48%,#000)}
 .cover svg {position:absolute;inset:0;width:100%;height:100%}
@@ -211,7 +212,7 @@ body.still .game,body.still .cover img {transform:none}
   .education {display:none}
   .shuffle .icon {display:none}
 }
-/* Keep all six launch controls in view on common classroom screens. */
+/* Keep the game cards compact on common classroom screens. */
 @media(min-width:62.001rem) and (max-height:947px) and (min-height:831px) {
   :root {--image-height:clamp(8rem,min(13.4vw,50vh - 17.4rem),11.4rem);--gap:1.2rem}
   main {padding:clamp(1.6rem,3.75vh,2.22rem) 0 1.25rem}
